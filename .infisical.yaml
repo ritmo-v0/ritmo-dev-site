@@ -1,0 +1,4 @@
+version: 1
+general: {}
+secrets-management:
+    project-id: 84d1b1d2-c731-4c26-a9fd-d65176a03e61
