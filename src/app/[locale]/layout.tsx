@@ -119,6 +119,7 @@ import { PERSON_JSON_LD } from "@/lib/seo/constants";
 const title = PAGE_TITLE_SUFFIX;
 const description = "<PersonalWebsite />";
 const url = "/";
+const isProd = process.env.NODE_ENV === "production";
 
 // Metadata
 export const metadata: Metadata = {
@@ -186,8 +187,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
 						<Footer />
 					</div>
 				</Providers>
-				<Analytics />
-				<SpeedInsights />
+				{isProd && <Analytics />}
+				{isProd && <SpeedInsights />}
 			</body>
 		</html>
 	);
