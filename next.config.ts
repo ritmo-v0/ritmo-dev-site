@@ -50,6 +50,10 @@ const config: NextConfig = {
 		qualities: [75],
 	},
 	typedRoutes: true,
+	agentRules: false,
+	experimental: {
+		agentUpgrade: false,
+	},
 };
 
 const withNextIntl = createNextIntlPlugin("./src/lib/i18n/request.ts");
