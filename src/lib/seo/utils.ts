@@ -1,5 +1,6 @@
 // Types & Interfaces
 import type { Metadata } from "next";
+import type { AlternateURLs } from "next/dist/lib/metadata/types/alternative-urls-types";
 import type {
 	OpenGraph,
 	OpenGraphType,
@@ -28,8 +29,12 @@ export function generateSocialMetadata({
 	description,
 	url,
 	images,
-	locale = "en_US"
-}: Partial<OpenGraph & { type: OpenGraphType }>): Partial<Metadata> {
+	locale = "en_US",
+	alternates,
+}: Partial<OpenGraph & {
+	type: OpenGraphType;
+	alternates: Omit<AlternateURLs, "canonical">;
+}>): Partial<Metadata> {
 	const ogLocale = locale.replace("-", "_");
 
 	return {
@@ -39,6 +44,7 @@ export function generateSocialMetadata({
 				// TODO: Add locales when migrating to localPrefix: "asNeeded"
 				"x-default": url,
 			},
+			...alternates,
 		},
 		openGraph: {
 			type,

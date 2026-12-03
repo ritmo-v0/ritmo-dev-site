@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { tryCatch } from "@/lib/try-catch";
 import { getArticle, getArticles } from "@/lib/article/utils";
+import { getBaseUrl } from "@/lib/utils";
 
 // Types & Interfaces
 import type { ArticleMetadata } from "@/lib/article/types";
@@ -12,7 +13,7 @@ export async function generateStaticParams() {
 }
 
 // Route Segment Config
-export const revalidate = false;
+export const revalidate = 86400;  // 1d
 
 
 
@@ -28,6 +29,11 @@ export async function GET(
 	return new Response(markdown, {
 		headers: {
 			"Content-Type": "text/markdown; charset=utf-8",
+			Vary: "Accept",
+			Link: [
+				`<${new URL(`/articles/${articleId}`, getBaseUrl())}>; rel="canonical"`,
+				`</llms.txt>; rel="describedby"`,
+			].join(", "),
 		},
 	});
 }

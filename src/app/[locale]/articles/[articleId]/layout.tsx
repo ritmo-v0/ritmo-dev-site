@@ -24,7 +24,10 @@ export async function generateMetadata(
 				description,
 				url: `/articles/${articleId}`,
 				locale: "zh_TW",
-				images: article.metadata.image
+				images: article.metadata.image,
+				alternates: {
+					types: { "text/markdown": `/articles/${articleId}.md` },
+				},
 			}),
 		};
 	} catch {
@@ -39,7 +42,7 @@ export async function generateStaticParams() {
 }
 
 // Route Segment Config
-export const revalidate = 900;  // 15m
+export const revalidate = 86400;  // 1d
 
 
 

@@ -1,4 +1,5 @@
-import { compile, match } from "path-to-regexp";
+// Modified from https://github.com/fuma-nama/fumadocs/blob/dev/packages/core/src/negotiation/index.ts
+import { type ParamData, compile, match } from "path-to-regexp";
 
 // Types & Interfaces
 interface AcceptEntry {
@@ -15,17 +16,21 @@ interface AcceptEntry {
  *
  * @param source - the original pattern of incoming paths
  * @param destination - the target pattern to convert into
+ * @typeParam P - the params captured by `source`
  */
-export function rewritePath(source: string, destination: string) {
-	const matcher = match(source, { decode: false });
-	const compiler = compile(destination, { encode: false });
+export function rewritePath<P extends ParamData = ParamData>(source: string, destination: string) {
+	const matcher = match<P>(source, { decode: false });
+	const compiler = compile<P>(destination, { encode: false });
 
 	return {
 		rewrite(pathname: string) {
 			const result = matcher(pathname);
 			if (!result) return false;
 
-			return compiler(result.params);
+			return {
+				params: result.params,
+				destination: compiler(result.params),
+			};
 		},
 	};
 }

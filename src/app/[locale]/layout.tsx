@@ -177,6 +177,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
 					src="//unpkg.com/react-scan/dist/auto.global.js"
 					crossOrigin="anonymous" async
 				/> */}
+				<link rel="describedby" href="/llms.txt" />
 				<JsonLd data={PERSON_JSON_LD} />
 			</head>
 			<body>
