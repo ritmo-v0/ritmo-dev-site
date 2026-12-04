@@ -5,8 +5,8 @@ import { renderSections } from "@/lib/7sref/utils";
 import { cn } from "cn";
 
 // Components & UI
-import { Pre } from "@/components/common/shiki-highlighter";
-import { HR, IFrame, P, Section } from "@/components/common/typography";
+import { HR, IFrame, P, Section } from "@/components/typography";
+import { Pre } from "@/components/typography/shiki-highlighter";
 
 // Types & Interfaces
 import type { Locale } from "next-intl";

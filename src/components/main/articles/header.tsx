@@ -9,7 +9,7 @@ import Image from "next/image";
 import { AnimatePresence } from "motion/react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { H1, Link, Muted } from "@/components/common/typography";
+import { H1, Link, Muted } from "@/components/typography";
 import { AnimatedIcon } from "@/components/common/motion-buttons";
 import {
 	Tooltip,

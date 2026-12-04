@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 
 // Components & UI
 import { Button } from "@/components/ui/button";
-import { H1 } from "@/components/common/typography";
+import { H1 } from "@/components/typography";
 
 // Icons & Images
 import { ArrowClockwiseIcon, ArrowUUpLeftIcon } from "@phosphor-icons/react";

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 // Components & UI
 import { ToolList } from "@/components/main/tools/list";
 import { Container } from "@/components/ui/container";
-import { H1, Link, Muted } from "@/components/common/typography";
+import { H1, Link, Muted } from "@/components/typography";
 
 // Constants & Variables
 const NUANCED_HREF = "https://github.com/nuance-dev#-im-building-26-native-macos-apps-one-for-each-letter-of-the-alphabet" as const;

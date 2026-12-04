@@ -12,7 +12,7 @@ import { Slider } from "@/components/ui/slider";
 
 // Icons & Images
 import { Check } from "lucide-react";
-import { Muted } from "@/components/common/typography";
+import { Muted } from "@/components/typography";
 
 
 

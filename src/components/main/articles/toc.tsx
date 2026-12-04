@@ -8,7 +8,7 @@ import { visit } from "unist-util-visit";
 import { toString as mdastToString } from "mdast-util-to-string";
 
 // Components & UI
-import { Link } from "@/components/common/typography";
+import { Link } from "@/components/typography";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 // Icons & Images

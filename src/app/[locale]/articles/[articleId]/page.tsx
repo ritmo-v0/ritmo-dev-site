@@ -5,7 +5,7 @@ import { getBaseUrl } from "@/lib/utils";
 // Components & UI
 import { ArticleHeader } from "@/components/main/articles/header";
 import { ArticleContent } from "@/components/main/articles/content";
-import { Markdown } from "@/components/ui/markdown";
+import { Markdown } from "@/components/typography/markdown";
 import { JsonLd } from "@/components/json-ld";
 
 // Types & Interfaces

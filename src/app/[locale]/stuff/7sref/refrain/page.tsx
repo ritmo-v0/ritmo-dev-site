@@ -7,8 +7,8 @@ import { cn } from "cn";
 // Components & UI
 import { motion, useInView } from "motion/react";
 import { Button } from "@/components/ui/button";
-import { Pre } from "@/components/common/shiki-highlighter";
-import { IFrame, Section } from "@/components/common/typography";
+import { IFrame, Section } from "@/components/typography";
+import { Pre } from "@/components/typography/shiki-highlighter";
 
 // Types & Interfaces
 import type { LyricLine } from "@/lib/7sref/types";

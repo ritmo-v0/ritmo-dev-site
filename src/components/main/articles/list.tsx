@@ -4,7 +4,7 @@ import { isBadgeVariant } from "@/lib/article/utils";
 // Components & UI
 import { motion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
-import { Link } from "@/components/common/typography";
+import { Link } from "@/components/typography";
 
 // Types & Interfaces
 import type { NoteOverview } from "@/lib/article/types";

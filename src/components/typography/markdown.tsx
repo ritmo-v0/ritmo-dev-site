@@ -2,15 +2,15 @@ import { isValidElement } from "react";
 import { cn } from "cn";
 
 // Components & UI
-import Image from "next/image";
+import NextImage from "next/image";
 import { Markdown as BaseMarkdown } from "@ritmo-v0/markdown";
-import { Pre } from "@/components/common/shiki-highlighter";
+import { Pre as PrePrimitive } from "./shiki-highlighter";
 import {
 	H1, H2, H3, H4, H5, H6,
 	UL, OL, LI, P, HR,
 	Code, Blockquote, Aside,
 	Link, IFrame,
-} from "@/components/common/typography";
+} from ".";
 import {
 	Table,
 	TableBody,
@@ -39,11 +39,11 @@ export const MARKDOWN_COMPONENTS: Components = {
 	li: LI,
 	strong: (props) => <strong className="font-semibold text-foreground" {...props} />,
 	code: Code,
-	pre: MarkdownPre,
+	pre: Pre,
 	blockquote: Blockquote,
 	aside: Aside,
 	a: ({ href, ...props }) => <Link href={href as Route || "#"} {...props} />,
-	img: MarkdownImage,
+	img: Image,
 	iframe: (props) => <IFrame className="my-4 first:mt-0 last:mb-0" {...props} />,
 	table: (props) => <Table className="my-4 first:mt-0 last:mb-0" {...props} />,
 	thead: TableHeader,
@@ -69,7 +69,7 @@ export function Markdown({
 	);
 }
 
-function MarkdownImage({
+function Image({
 	src,
 	alt,
 	width,
@@ -87,7 +87,7 @@ function MarkdownImage({
 			"relative block [&+br]:hidden [&+br+span]:block [&+br+span]:-mt-4 [&+br+span]:mb-8",
 			"[&+br+span]:text-center [&+br+span]:text-sm [&+br+span]:text-muted-foreground [&+br+span]:leading-normal",
 		)}>
-			<Image
+			<NextImage
 				src={src}
 				alt={alt || ""}
 				className={cn(
@@ -104,7 +104,7 @@ function MarkdownImage({
 	);
 }
 
-function MarkdownPre({
+function Pre({
 	className,
 	children,
 	...props
@@ -124,7 +124,7 @@ function MarkdownPre({
 	const language = matchLang ? matchLang[1] : "plaintext";
 
 	return (
-		<Pre
+		<PrePrimitive
 			className={cn("my-4 first:mt-0 last:mb-0", className)}
 			code={code}
 			language={language}

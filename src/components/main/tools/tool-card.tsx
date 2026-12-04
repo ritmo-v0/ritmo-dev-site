@@ -1,6 +1,6 @@
 // Components & UI
 import Image from "next/image";
-import { Link, Muted } from "@/components/common/typography";
+import { Link, Muted } from "@/components/typography";
 
 // Types & Interfaces
 import type { Tool } from "@/lib/tools/types";

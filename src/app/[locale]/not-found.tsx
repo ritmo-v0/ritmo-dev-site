@@ -4,7 +4,7 @@ import { cn } from "cn";
 
 // Components & UI
 import { Container } from "@/components/ui/container";
-import { ButtonLink } from "@/components/common/typography";
+import { ButtonLink } from "@/components/typography";
 
 // Icons & Images
 import { ArrowUUpLeftIcon } from "@phosphor-icons/react";

@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/common/mode-toggle";
 import { ThemeSelect } from "@/components/common/theme-select";
 import { LocaleSelect } from "@/components/common/locale-select";
-import { ButtonLink, H3, Muted } from "@/components/common/typography";
+import { ButtonLink, H3, Muted } from "@/components/typography";
 import {
 	NavigationMenu,
 	NavigationMenuContent,

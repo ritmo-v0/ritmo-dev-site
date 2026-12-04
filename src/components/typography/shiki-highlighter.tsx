@@ -10,7 +10,7 @@ import OneDarkPro from "@shikijs/themes/one-dark-pro";
 
 // Components & UI
 import { Button } from "@/components/ui/button";
-import { CopyButton } from "./motion-buttons";
+import { CopyButton } from "../common/motion-buttons";
 
 // Types & Interfaces
 export type CodeProps = {

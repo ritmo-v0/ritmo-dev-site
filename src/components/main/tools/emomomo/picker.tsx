@@ -6,7 +6,7 @@ import { cn } from "cn";
 
 // Components & UI
 import { EmojiButton } from "./emoji-button";
-import { H3 } from "@/components/common/typography";
+import { H3 } from "@/components/typography";
 import {
 	Tabs,
 	TabsContent,

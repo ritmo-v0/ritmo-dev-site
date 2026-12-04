@@ -1,6 +1,6 @@
 // Components & UI
-import { Markdown } from "@/components/ui/markdown";
-import { HR, IFrame, P, Section } from "@/components/common/typography";
+import { Markdown } from "@/components/typography/markdown";
+import { HR, IFrame, P, Section } from "@/components/typography";
 
 // Constants & Variables
 const AREA_RECAP = `

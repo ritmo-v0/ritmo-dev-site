@@ -1,5 +1,5 @@
 // Components & UI
-import { ButtonLink } from "@/components/common/typography";
+import { ButtonLink } from "@/components/typography";
 
 // Types & Interfaces
 import type { Route } from "next";

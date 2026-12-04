@@ -1,7 +1,7 @@
 import { cn } from "cn";
 
 // Components & UI
-import { MarkdownAsync } from "@/components/ui/markdown-async";
+import { MarkdownAsync } from "@/components/typography/markdown-async";
 
 
 

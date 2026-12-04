@@ -4,7 +4,7 @@ import { useQueryState, parseAsStringEnum } from "nuqs";
 
 // Components & UI
 import { Suspense } from "react";
-import { Link, Muted } from "@/components/common/typography";
+import { Link, Muted } from "@/components/typography";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MessageTab } from "@/components/main/stuff/7sref/message-tab";
 import { ShowTranslatedButton } from "@/components/main/stuff/7sref/show-translated-button";

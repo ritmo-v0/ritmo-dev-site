@@ -3,7 +3,7 @@ import { cn } from "cn";
 
 // Components & UI
 import MuxVideo from "@mux/mux-video-react";
-import { H1, Muted } from "@/components/common/typography";
+import { H1, Muted } from "@/components/typography";
 
 
 

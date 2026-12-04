@@ -1,6 +1,6 @@
 // Components & UI
-import { Markdown } from "@/components/ui/markdown";
-import { Section } from "@/components/common/typography";
+import { Markdown } from "@/components/typography/markdown";
+import { Section } from "@/components/typography";
 
 // Types & Interfaces
 import type { Locale } from "next-intl";

@@ -6,7 +6,7 @@ import { celebrate, getRandomQuote } from "@/lib/inm-clock/utils";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { Muted } from "@/components/common/typography";
+import { Muted } from "@/components/typography";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 // Icons & Images

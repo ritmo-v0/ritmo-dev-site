@@ -2,8 +2,8 @@ import { cn } from "cn";
 
 // Components & UI
 import Image from "next/image";
-import { Markdown } from "@/components/ui/markdown";
-import { H1, Muted } from "@/components/common/typography";
+import { Markdown } from "@/components/typography/markdown";
+import { H1, Muted } from "@/components/typography";
 
 // Constants & Variables
 const WIKI = `
