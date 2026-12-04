@@ -4,7 +4,7 @@
 
 
 
-/* ---------------------------- THEMES ---------------------------- */
+/* --------------------------------- THEMES --------------------------------- */
 @theme {
 	--breakpoint-xs: 32rem;
 
@@ -146,9 +146,7 @@
 	}
 }
 
-
-
-/* ----------------------------- HTML ----------------------------- */
+/* ---------------------------------- BASE ---------------------------------- */
 @layer base {
 	:root { --lang-font-stack: var(--font-noto-sans-tc), var(--font-noto-sans-jp); }
 	:lang(zh) { --lang-font-stack: var(--font-noto-sans-tc), var(--font-noto-sans-jp); }
@@ -157,14 +155,20 @@
 
 	* {
 		@apply border-border outline-ring/50;
-		@apply scrollbar-thumb-muted-foreground scrollbar-track-transparent;
-		@apply selection:bg-primary selection:text-primary-foreground;
 	}
 
 	html {
 		@apply font-sans antialiased;
+		@apply scrollbar-thumb-muted-foreground scrollbar-track-transparent;
 		@apply motion-safe:scroll-smooth scroll-pt-24 overscroll-y-none;
+		@apply selection:bg-primary selection:text-primary-foreground;
 		-webkit-tap-highlight-color: transparent;
+
+		text-autospace: normal;
+		text-spacing-trim: trim-start;
+		line-break: strict;
+		hanging-punctuation: allow-end;
+		font-synthesis-style: none;
 	}
 
 	body {
@@ -172,8 +176,11 @@
 	}
 
 	button:not(:disabled),
+	input[type="file"]:not(:disabled),
+	input[type="file"]:not(:disabled)::file-selector-button,
 	[role="button"]:not(:disabled),
 	[role="option"]:not([data-disabled]),
+	[role="radio"]:not([data-disabled]),
 	[role*="menuitem"]:not([data-disabled]),
 	[data-slot*="slider"]:not([data-disabled]),
 	[data-slot*="switch"]:not([data-disabled]) {
@@ -195,9 +202,6 @@
 	}
 }
 
-
-
-/* ---------------------------- STYLES ---------------------------- */
 @utility absolute-center {
 	@apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2;
 }

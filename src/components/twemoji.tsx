@@ -1,9 +1,7 @@
-"use client";
 import { parse } from "@twemoji/parser";
 import { cn } from "cn";
 
 // Components & UI
-import NextImage from "next/image";
 import { Fragment } from "react";
 
 // Types & Interfaces
@@ -54,7 +52,8 @@ function parseString(
 
 		if (url) {
 			nodes.push(
-				<NextImage
+				// biome-ignore lint/performance/noImgElement: Tiny SVGs
+				<img
 					key={indices[0]}
 					src={url}
 					alt={text}
@@ -62,7 +61,7 @@ function parseString(
 					height={24}
 					draggable={false}
 					loading="lazy"
-					unoptimized
+					decoding="async"
 					className={cn(
 						"inline size-[1.1em] mx-[0.15em] align-[-0.2em]",
 						options?.className,

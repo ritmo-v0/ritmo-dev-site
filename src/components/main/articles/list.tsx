@@ -4,7 +4,7 @@ import { isBadgeVariant } from "@/lib/article/utils";
 // Components & UI
 import { motion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
-import { H5, Link, Muted } from "@/components/common/typography";
+import { Link } from "@/components/common/typography";
 
 // Types & Interfaces
 import type { NoteOverview } from "@/lib/article/types";
@@ -26,7 +26,7 @@ const CHILDREN_VARIANTS = getChildVariants(
 export function ArticleList({ articles }: { articles: NoteOverview[] }) {
 	return (
 		<motion.ul
-			className="grid gap-1"
+			className="grid"
 			variants={CONTAINER_VARIANTS}
 			initial="hidden"
 			animate="visible"
@@ -46,7 +46,8 @@ export function ArticleList({ articles }: { articles: NoteOverview[] }) {
 function ArticleLink({ article }: { article: NoteOverview }) {
 	const tag = article.tags[0];
 	const variant = isBadgeVariant(tag) ? tag : "outline";
-	const createdAt = new Date(article.publishedAt).toLocaleString("en-US", {
+	const publishedAtDate = new Date(article.publishedAt);
+	const publishedAt = publishedAtDate.toLocaleString("en-US", {
 		month: "short",
 		year: "numeric",
 	}).replace(" ", ". ");
@@ -55,21 +56,21 @@ function ArticleLink({ article }: { article: NoteOverview }) {
 		<Link
 			variant="ghost"
 			href={`/articles/${article.shortId}`}
-			className="flex max-sm:flex-col sm:items-center justify-between gap-2 p-4 transition-none"
+			className="flex max-sm:flex-col sm:items-center justify-between gap-2 p-5 transition-none"
 			prefetch={false}
 		>
-			<H5 className="text-balance" render={<h2 />}>
+			<h2 className="font-heading font-medium text-base/tight tracking-tight text-balance">
 				{article.title}
-			</H5>
+			</h2>
 			<div className="grow w-max flex max-sm:flex-row-reverse items-center gap-2">
 				{tag && <Badge variant={variant}>{tag}</Badge>}
 				<div className="grow max-sm:hidden h-px mx-2 bg-border" />
-				<Muted
-					className="w-max font-light tabular-nums"
-					render={<span />}
+				<time
+					dateTime={publishedAtDate.toISOString()}
+					className="w-max text-muted-foreground text-sm tabular-nums"
 				>
-					{createdAt}
-				</Muted>
+					{publishedAt}
+				</time>
 			</div>
 		</Link>
 	);

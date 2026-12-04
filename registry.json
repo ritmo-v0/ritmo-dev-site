@@ -26,12 +26,10 @@
 			"name": "twemoji",
 			"type": "registry:component",
 			"title": "Twemoji",
-			"description": "Renders emoji as Twemoji SVGs via Next Image, parsed from string children.",
+			"description": "Renders emoji as Twemoji SVGs, parsed from string children.",
 			"dependencies": [
-				"@twemoji/parser"
-			],
-			"registryDependencies": [
-				"utils"
+				"@twemoji/parser",
+				"cn"
 			],
 			"files": [
 				{

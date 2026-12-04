@@ -1,28 +1,23 @@
-"use client";
-import { useRender } from "@base-ui/react/use-render";
-import { mergeProps } from "@base-ui/react/merge-props";
 import { match } from "ts-pattern";
 import { cva } from "class-variance-authority";
 import { cn } from "cn";
 
 // Components & UI
-import NextImage from "next/image";
-import { motion } from "motion/react";
 import { Twemoji } from "@/components/twemoji";
 import { buttonVariants } from "@/components/ui/button";
 import { Link as NextLink } from "@/lib/i18n/navigation";
 
 // Icons & Images
 import {
-	CheckCircleIcon,
-	DetectiveIcon,
-	InfoIcon,
-	WarningIcon,
-	XCircleIcon,
-} from "@phosphor-icons/react";
+	IconAlertTriangleFilled,
+	IconCircleCheckFilled,
+	IconCircleXFilled,
+	IconInfoCircleFilled,
+	IconSpy,
+} from "@tabler/icons-react";
 
 // Types & Interfaces
-import type { Icon } from "@phosphor-icons/react";
+import type { Icon } from "@tabler/icons-react";
 import type { VariantProps } from "class-variance-authority";
 
 
@@ -50,139 +45,115 @@ function Section({
 function H1({
 	className,
 	children,
-	render,
 	...props
-}: useRender.ComponentProps<"h1">) {
-	return useRender({
-		defaultTagName: "h1",
-		render,
-		props: mergeProps<"h1">(
-			{
-				className: cn(
-					"font-heading font-bold text-3xl/tight tracking-tight scroll-m-20",
-					"mt-16 first:mt-0 [&>strong]:font-bold [&+p]:mt-4!",
-					className,
-				),
-				children: <Twemoji>{children}</Twemoji>,
-			},
-			props
-		),
-	});
+}: React.ComponentProps<"h1">) {
+	return (
+		<h1
+			className={cn(
+				"font-heading font-bold text-foreground text-3xl/tight tracking-tight scroll-m-20",
+				"mt-16 first:mt-0 [&>strong]:font-bold [&+p]:mt-4!",
+				className,
+			)}
+			{...props}
+		>
+			<Twemoji>{children}</Twemoji>
+		</h1>
+	);
 }
 
 function H2({
 	className,
 	children,
-	render,
 	...props
-}: useRender.ComponentProps<"h2">) {
-	return useRender({
-		defaultTagName: "h2",
-		render,
-		props: mergeProps<"h2">(
-			{
-				className: cn(
-					"font-heading font-semibold text-2xl/tight tracking-tight scroll-m-20",
-					"mt-12 first:mt-0 [&>strong]:font-semibold [&+p]:mt-4!",
-					className,
-				),
-				children: <Twemoji>{children}</Twemoji>,
-			},
-			props
-		),
-	});
+}: React.ComponentProps<"h2">) {
+	return (
+		<h2
+			className={cn(
+				"font-heading font-semibold text-foreground text-2xl/tight tracking-tight scroll-m-20",
+				"mt-12 first:mt-0 [&>strong]:font-semibold [&+p]:mt-4!",
+				className,
+			)}
+			{...props}
+		>
+			<Twemoji>{children}</Twemoji>
+		</h2>
+	);
 }
 
 function H3({
 	className,
 	children,
-	render,
 	...props
-}: useRender.ComponentProps<"h3">) {
-	return useRender({
-		defaultTagName: "h3",
-		render,
-		props: mergeProps<"h3">(
-			{
-				className: cn(
-					"font-heading font-semibold text-xl/tight tracking-tight scroll-m-20",
-					"mt-8 first:mt-0 [&>strong]:font-semibold [&+p]:mt-4!",
-					className,
-				),
-				children: <Twemoji>{children}</Twemoji>,
-			},
-			props
-		),
-	});
+}: React.ComponentProps<"h3">) {
+	return (
+		<h3
+			className={cn(
+				"font-heading font-semibold text-foreground text-xl/tight tracking-tight scroll-m-20",
+				"mt-8 first:mt-0 [&>strong]:font-semibold [&+p]:mt-4!",
+				className,
+			)}
+			{...props}
+		>
+			<Twemoji>{children}</Twemoji>
+		</h3>
+	);
 }
 
 function H4({
 	className,
 	children,
-	render,
 	...props
-}: useRender.ComponentProps<"h4">) {
-	return useRender({
-		defaultTagName: "h4",
-		render,
-		props: mergeProps<"h4">(
-			{
-				className: cn(
-					"font-heading font-semibold text-lg/tight tracking-tight scroll-m-20",
-					"mt-4 first:mt-0 [&>strong]:font-semibold [&+p]:mt-2!",
-					className,
-				),
-				children: <Twemoji>{children}</Twemoji>,
-			},
-			props
-		),
-	});
+}: React.ComponentProps<"h4">) {
+	return (
+		<h4
+			className={cn(
+				"font-heading font-semibold text-foreground text-lg/tight tracking-tight scroll-m-20",
+				"mt-4 first:mt-0 [&>strong]:font-semibold [&+p]:mt-2!",
+				className,
+			)}
+			{...props}
+		>
+			<Twemoji>{children}</Twemoji>
+		</h4>
+	);
 }
 
 function H5({
 	className,
 	children,
-	render,
 	...props
-}: useRender.ComponentProps<"h5">) {
-	return useRender({
-		defaultTagName: "h5",
-		render,
-		props: mergeProps<"h5">(
-			{
-				className: cn(
-					"font-heading font-medium text-base/tight tracking-tight scroll-m-20",
-					"mt-4 first:mt-0 [&>strong]:font-medium [&+p]:mt-2!",
-					className,
-				),
-				children: <Twemoji>{children}</Twemoji>,
-			},
-			props
-		),
-	});
+}: React.ComponentProps<"h5">) {
+	return (
+		<h5
+			className={cn(
+				"font-heading font-medium text-foreground text-base/tight tracking-tight scroll-m-20",
+				"mt-4 first:mt-0 [&>strong]:font-medium [&+p]:mt-2!",
+				className,
+			)}
+			{...props}
+		>
+			<Twemoji>{children}</Twemoji>
+		</h5>
+	);
 }
 
 function H6({
 	className,
 	children,
-	render,
 	...props
-}: useRender.ComponentProps<"h6">) {
-	return useRender({
-		defaultTagName: "h6",
-		render,
-		props: mergeProps<"h6">(
-			{
-				className: cn(
-					"font-heading font-medium text-base/tight tracking-tight scroll-m-20",
-					"mt-4 first:mt-0 [&>strong]:font-medium [&+p]:mt-2!",
-					className,
-				),
-				children: <Twemoji>{children}</Twemoji>,
-			},
-			props
-		),
-	});
+}: React.ComponentProps<"h6">) {
+	return (
+		<h6
+			className={cn(
+				"font-heading font-medium text-foreground text-base/tight tracking-tight scroll-m-20",
+				"mt-4 first:mt-0 [&>strong]:font-medium [&+p]:mt-2!",
+				className,
+			)}
+			{...props}
+		>
+			<Twemoji>{children}</Twemoji>
+		</h6>
+	);
 }
 
 function P({
@@ -206,20 +177,16 @@ function P({
 function Muted({
 	className,
 	children,
-	render,
 	...props
-}: useRender.ComponentProps<"p">) {
-	return useRender({
-		defaultTagName: "p",
-		render,
-		props: mergeProps<"p">(
-			{
-				className: cn("text-muted-foreground text-sm", className),
-				children: <Twemoji>{children}</Twemoji>,
-			},
-			props
-		),
-	});
+}: React.ComponentProps<"p">) {
+	return (
+		<p
+			className={cn("text-muted-foreground text-sm", className)}
+			{...props}
+		>
+			<Twemoji>{children}</Twemoji>
+		</p>
+	);
 }
 
 function HR({ className, ...props }: React.ComponentProps<"hr">) {
@@ -322,8 +289,9 @@ function Blockquote({
 
 const asideVariants = cva(
 	[
-		"flex gap-3 my-4 first:mt-0 last:mb-0 p-3 pl-1.5 bg-card text-sm text-card-foreground ring-1 ring-foreground/5 dark:ring-foreground/10 rounded-2xl shadow-md",
-		"[&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-5 [&>svg]:pointer-events-none",
+		"flex gap-3 my-4 first:mt-0 last:mb-0 pl-1 bg-card text-sm text-card-foreground leading-relaxed ring-1 ring-foreground/5 dark:ring-foreground/10 rounded-2xl shadow-md",
+		"[--py:--spacing(3)] [--pr:calc(var(--py)+(1lh-1cap)/2)] pr-(--pr) py-(--py)",
+		"[&>svg]:shrink-0 [&>svg]:pointer-events-none",
 	],
 	{
 		variants: {
@@ -350,12 +318,12 @@ function Aside({
 	VariantProps<typeof asideVariants>) {
 	const isSpoiler = variant === "spoiler";
 	const AsideIcon: Icon = icon ?? match(variant)
-		.with("info", () => InfoIcon)
-		.with("success", () => CheckCircleIcon)
-		.with("warning", () => WarningIcon)
-		.with("danger", () => XCircleIcon)
-		.with("spoiler", () => DetectiveIcon)
-		.otherwise(() => InfoIcon);
+		.with("info", () => IconInfoCircleFilled)
+		.with("success", () => IconCircleCheckFilled)
+		.with("warning", () => IconAlertTriangleFilled)
+		.with("danger", () => IconCircleXFilled)
+		.with("spoiler", () => IconSpy)
+		.otherwise(() => IconInfoCircleFilled);
 
 	return (
 		<div
@@ -365,27 +333,27 @@ function Aside({
 			<div
 				role="none"
 				data-slot="aside-handle"
-				className="shrink-0 my-0.75 w-0.5 bg-(--aside-color)/50 rounded-full"
+				className="shrink-0 my-1 w-0.5 bg-(--aside-color)/50 rounded-full"
 			/>
 			<AsideIcon
 				data-slot="aside-icon"
-				weight="fill"
-				className="mt-0.5 -mr-0.5 fill-(--aside-color)"
+				className={cn(
+					"[--icon-size:--spacing(5)] size-(--icon-size) my-[calc((1lh-var(--icon-size))/2)]",
+					"-mr-0.5 text-(--aside-color)",
+				)}
 				aria-hidden
 			/>
 			<div
 				data-slot="aside-content"
 				className={cn(
-					"flex-1 flex flex-col gap-2 min-w-0 outline-transparent rounded-lg",
+					"flex-1 min-w-0 text-muted-foreground outline-transparent rounded-lg",
 					variant === "spoiler" && "transition-[outline-color,filter] ease-in-out blur-sm will-change-[filter]",
 					variant === "spoiler" && "hover:blur-none focus:blur-none focus-within:blur-none",
 					variant === "spoiler" && "focus-visible:outline-2 focus-visible:outline-primary"
 				)}
 				tabIndex={isSpoiler ? 0 : undefined}
 			>
-				<div className="text-muted-foreground">
-					<Twemoji>{children}</Twemoji>
-				</div>
+				<Twemoji>{children}</Twemoji>
 			</div>
 		</div>
 	);
@@ -470,12 +438,10 @@ function IFrame({
 	);
 }
 
-const MotionImage = motion.create(NextImage);
-
 export {
 	Section,
 	H1, H2, H3, H4, H5, H6,
 	P, Muted, HR, UL, OL, LI,
 	Code, Blockquote, Aside,
-	Link, ButtonLink, IFrame, MotionImage,
+	Link, ButtonLink, IFrame,
 };

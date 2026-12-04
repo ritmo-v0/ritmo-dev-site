@@ -7,8 +7,8 @@ import { cn } from "cn";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { Container } from "@/components/ui/container";
-import { MotionImage } from "@/components/common/typography";
 import { SettingsSheet } from "@/components/main/mygo/settings-sheet";
+const MotionImage = motion.create(Image);
 
 // Types & Interfaces
 type Bookmark = {

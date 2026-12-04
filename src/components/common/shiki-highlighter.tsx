@@ -11,7 +11,6 @@ import OneDarkPro from "@shikijs/themes/one-dark-pro";
 // Components & UI
 import { Button } from "@/components/ui/button";
 import { CopyButton } from "./motion-buttons";
-import { Muted } from "./typography";
 
 // Types & Interfaces
 export type CodeProps = {
@@ -45,11 +44,9 @@ export function Pre({
 				!showFigCaption && "absolute top-0 inset-e-0",
 			)}>
 				{showFigCaption && (
-					<Muted
-						className="font-heading"
-						render={<figcaption />}>
+					<figcaption className="font-heading text-muted-foreground text-sm">
 						{language}
-					</Muted>
+					</figcaption>
 				)}
 				<div className={cn(
 					"flex items-center -me-2",
