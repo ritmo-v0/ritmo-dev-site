@@ -1,8 +1,12 @@
 import { generatePageTitle, generateSocialMetadata } from "@/lib/seo/utils";
 import { getArticle, getArticles } from "@/lib/article/utils";
+import { getArticlePath } from "@/lib/seo/articles";
 
 // Types & Interfaces
 import type { Metadata } from "next";
+
+// Constants & Variables
+import { ARTICLES_LANGUAGE } from "@/lib/seo/articles";
 
 // Metadata
 export async function generateMetadata(
@@ -13,6 +17,7 @@ export async function generateMetadata(
 		const article = await getArticle(articleId);
 		const title = article.metadata.title;
 		const description = article.metadata.description;
+		const url = getArticlePath(articleId);
 
 		return {
 			title,
@@ -22,11 +27,11 @@ export async function generateMetadata(
 				type: "article",
 				title: generatePageTitle({ title }),
 				description,
-				url: `/articles/${articleId}`,
-				locale: "zh_TW",
+				url,
+				locale: ARTICLES_LANGUAGE,
 				images: article.metadata.image,
 				alternates: {
-					types: { "text/markdown": `/articles/${articleId}.md` },
+					types: { "text/markdown": `${url}.md` },
 				},
 			}),
 		};
@@ -42,6 +47,7 @@ export async function generateStaticParams() {
 }
 
 // Route Segment Config
+export const dynamicParams = false;
 export const revalidate = 86400;  // 1d
 
 

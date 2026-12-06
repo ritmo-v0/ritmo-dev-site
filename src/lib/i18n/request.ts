@@ -5,7 +5,7 @@ import { getRequestConfig } from "next-intl/server";
 
 // Constants & Variables
 import { routing } from "./routing";
-import { FORMATS } from "./constants";
+import { FORMATS, TIME_ZONE } from "./constants";
 
 
 
@@ -19,6 +19,7 @@ export default getRequestConfig(async ({ locale }) => {
 	return {
 		locale,
 		formats: FORMATS,
+		timeZone: TIME_ZONE,
 		messages: (await import(`./locales/${locale}.json`)).default,
 	};
 });

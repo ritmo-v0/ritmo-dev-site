@@ -12,7 +12,7 @@ type PageTitleProps = {
 };
 
 // Constants & Variables
-export const PAGE_TITLE_SUFFIX = "Ritmo 里莫";
+import { PAGE_TITLE_SUFFIX } from ".";
 
 
 

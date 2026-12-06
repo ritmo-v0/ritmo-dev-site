@@ -8,24 +8,24 @@ import { Container } from "@/components/ui/container";
 import type { Metadata } from "next";
 
 // Constants & Variables
-const url = "/articles";
+import { ARTICLES_PAGE_PATH } from "@/lib/seo/articles";
 
 // Metadata
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations("articles");
-	const title = t("title");
+	const title = generatePageTitle({ title: t("title") });
 	const description = t("description");
 
 	return {
 		title: {
-			default: title,
+			absolute: title,
 			template: generatePageTitle(),
 		},
 		description,
 		...generateSocialMetadata({
-			title: generatePageTitle({ title }),
+			title,
 			description,
-			url,
+			url: ARTICLES_PAGE_PATH,
 			locale: "zh_TW",
 		}),
 	};

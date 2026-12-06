@@ -10,6 +10,7 @@ import { Link } from "@/components/typography";
 import type { NoteOverview } from "@/lib/article/types";
 
 // Constants & Variables
+import { TIME_ZONE } from "@/lib/i18n/constants";
 import {
 	TRANSITION_200_25,
 	getContainerVariants,
@@ -50,6 +51,7 @@ function ArticleLink({ article }: { article: NoteOverview }) {
 	const publishedAt = publishedAtDate.toLocaleString("en-US", {
 		month: "short",
 		year: "numeric",
+		timeZone: TIME_ZONE,
 	}).replace(" ", ". ");
 
 	return (

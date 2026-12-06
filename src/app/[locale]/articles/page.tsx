@@ -1,43 +1,35 @@
 import { getTranslations } from "next-intl/server";
-import { getBaseUrl } from "@/lib/utils";
-
-// Articles
-import { tryCatch } from "@/lib/try-catch";
 import { getArticles } from "@/lib/article/utils";
+import { tryCatch } from "@/lib/try-catch";
 
 // Components & UI
 import { ArticleList } from "@/components/main/articles/list";
 import { JsonLd } from "@/components/json-ld";
 
-// Types & Interfaces
-import type { ItemList } from "schema-dts";
+// Constants & Variables
+import {
+	ARTICLES_LANGUAGE,
+	generateArticlesPageJsonLd,
+	generateBlogJsonLd,
+} from "@/lib/seo/articles";
 
 
 
 export default async function ArticlesPage() {
 	const t = await getTranslations("articles");
+	const title = t("title");
+	const description = t("description");
 
 	const { data: articles, error } = await tryCatch(getArticles());
 	if (error) throw error;
 
-	const ARTICLES_JSONLD: ItemList = {
-		"@type": "ItemList",
-		name: "文章列表",  // TODO: i18n?
-		numberOfItems: articles.length,
-		url: `${getBaseUrl().origin}/articles`,
-		itemListElement: articles.map((article, index) => ({
-			"@type": "ListItem",
-			position: index + 1,
-			name: article.title,
-			description: article.content,
-			url: `${getBaseUrl().origin}/articles/${article.shortId}`,
-		})),
-	};
+	const ARTICLES_PAGE_JSON_LD = generateArticlesPageJsonLd({ title, description });
+	const BLOG_JSON_LD = generateBlogJsonLd({ title, description, articles });
 
 	return (
-		<main lang="zh-TW" className="pt-8 lg:pt-24">
-			<JsonLd data={ARTICLES_JSONLD} />
-			<h1 className="sr-only">{t("title")}</h1>
+		<main lang={ARTICLES_LANGUAGE} className="pt-8 lg:pt-24">
+			<JsonLd data={[ARTICLES_PAGE_JSON_LD, BLOG_JSON_LD]} />
+			<h1 className="sr-only">{title}</h1>
 			<ArticleList articles={articles} />
 		</main>
 	);

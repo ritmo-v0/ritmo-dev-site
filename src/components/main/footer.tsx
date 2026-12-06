@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/typography";
 import type { Route } from "next";
 
 // Constants & Variables
-import { SOCIAL_LINKS } from "@/lib/seo/constants";
+import { SOCIAL_LINKS } from "@/lib/seo";
 
 
 

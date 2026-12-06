@@ -1,8 +1,12 @@
 import { getBaseUrl } from "@/lib/utils";
 import { getArticles } from "@/lib/article/utils";
+import { getArticleUrl } from "@/lib/seo/articles";
 
 // Types & Interfaces
 import type { MetadataRoute } from "next";
+
+// Constants & Variables
+import { ARTICLES_PAGE_URL } from "@/lib/seo/articles";
 
 
 
@@ -11,25 +15,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 	const articles = await getArticles();
 	const articleUrls = articles.map(article => ({
-		url: `${origin}/articles/${article.shortId}`,
+		url: getArticleUrl(article.shortId),
 		lastModified: new Date(article.lastchangeAt),
 		changeFrequency: "yearly" as const,
 		priority: 0.9,
 	}));
+	const articlesLastModified = articleUrls.reduce<Date | undefined>(
+		(latest, { lastModified }) => (
+			!latest || lastModified > latest ? lastModified : latest
+		),
+		undefined,
+	);
 
 	return [
-		// # Homepage
 		{
 			url: origin,
-			lastModified: new Date("2026-04-10"),
+			lastModified: new Date(),
 			changeFrequency: "yearly",
 			priority: 1,
 		},
 
 		// # articles/*
 		{
-			url: `${origin}/articles`,
-			lastModified: new Date("2026-04-10"),
+			url: ARTICLES_PAGE_URL,
+			lastModified: articlesLastModified,
 			changeFrequency: "monthly",
 			priority: 0.9,
 		},
@@ -45,13 +54,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		{
 			url: `${origin}/tools/emomomo`,
 			lastModified: new Date("2026-04-24"),
-			changeFrequency: "monthly",
+			changeFrequency: "yearly",
 			priority: 0.6,
 		},
 		{
 			url: `${origin}/tools/tempus`,
-			lastModified: new Date("2026-05-08"),
-			changeFrequency: "monthly",
+			lastModified: new Date("2026-10-18"),
+			changeFrequency: "yearly",
 			priority: 0.6,
 		},
 
