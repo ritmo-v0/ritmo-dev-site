@@ -4,7 +4,7 @@ import { getArticles } from "@/lib/article/utils";
 import type { NoteOverview } from "@/lib/article/types";
 
 // Constants & Variables
-import { PAGE_TITLE_SUFFIX } from "@/lib/seo/utils";
+import { PAGE_TITLE_SUFFIX } from "@/lib/seo";
 
 // Route Segment Config
 export const revalidate = 86400;  // 1d

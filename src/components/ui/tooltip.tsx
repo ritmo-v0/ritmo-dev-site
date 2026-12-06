@@ -6,7 +6,7 @@ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 
 
 function TooltipProvider({
-	delay = 500,
+	delay = 400,
 	closeDelay = 50,
 	...props
 }: TooltipPrimitive.Provider.Props) {
@@ -55,10 +55,10 @@ function TooltipContent({
 					data-slot="tooltip-content"
 					className={cn(
 						"inline-flex items-center gap-1.5 w-fit px-3 py-1.5 bg-foreground text-xs text-background rounded-xl",
-						"transition data-instant:transition-none origin-(--transform-origin)",
-						"data-starting-style:scale-90 data-starting-style:opacity-0",
-						"data-ending-style:scale-90 data-ending-style:opacity-0",
-						"has-data-[slot=kbd]:pe-1.5 **:data-[slot=kbd]:rounded-lg",
+						"transition-[transform,scale,opacity] data-instant:transition-none origin-(--transform-origin) ease-out duration-200",
+						"data-starting-style:scale-95 data-starting-style:opacity-0",
+						"data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-150",
+						"has-data-[slot=kbd]:pr-1.5",
 						className,
 					)}
 					{...props}

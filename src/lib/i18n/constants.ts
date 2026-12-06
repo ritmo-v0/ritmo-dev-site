@@ -18,6 +18,8 @@ export const FORMATS = {
 	},
 } as const;
 
+export const TIME_ZONE = "Asia/Taipei";
+
 declare module "next-intl" {
 	interface AppConfig {
 		Locale: typeof LOCALES[number];

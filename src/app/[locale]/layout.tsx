@@ -1,11 +1,7 @@
 import "@/app/globals.css";
 import { cn } from "cn";
 import { getBaseUrl } from "@/lib/utils";
-import {
-	PAGE_TITLE_SUFFIX,
-	generatePageTitle,
-	generateSocialMetadata,
-} from "@/lib/seo/utils";
+import { generatePageTitle, generateSocialMetadata } from "@/lib/seo/utils";
 
 // next-intl
 // import { getTranslations } from "next-intl/server";
@@ -115,7 +111,11 @@ const NotoSerifTC = Noto_Serif_TC({
 import type { Metadata } from "next";
 
 // Constants & Variables
-import { PERSON_JSON_LD } from "@/lib/seo/constants";
+import {
+	PAGE_TITLE_SUFFIX,
+	PERSON_JSON_LD,
+	WEBSITE_JSON_LD,
+} from "@/lib/seo";
 const title = PAGE_TITLE_SUFFIX;
 const description = "<PersonalWebsite />";
 const url = "/";
@@ -178,7 +178,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
 					crossOrigin="anonymous" async
 				/> */}
 				<link rel="describedby" href="/llms.txt" />
-				<JsonLd data={PERSON_JSON_LD} />
+				<JsonLd data={[PERSON_JSON_LD, WEBSITE_JSON_LD]} />
 			</head>
 			<body>
 				<Providers>

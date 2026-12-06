@@ -1,43 +1,30 @@
-"use client";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { useCopy } from "@/hooks/use-copy";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { isBadgeVariant } from "@/lib/article/utils";
 import { cn } from "cn";
 
 // Components & UI
 import Image from "next/image";
-import { AnimatePresence } from "motion/react";
+import { ArticleActions } from "./actions";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { H1, Link, Muted } from "@/components/typography";
-import { AnimatedIcon } from "@/components/common/motion-buttons";
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipProvider,
-	TooltipTrigger
-} from "@/components/ui/tooltip";
 
 // Icons & Images
-import {
-	ArrowUUpLeftIcon,
-	CheckIcon,
-	ExportIcon,
-	LinkSimpleIcon,
-} from "@phosphor-icons/react";
+import { IconArrowBackUp } from "@tabler/icons-react";
 
 // Types & Interfaces
 import type { ArticleMetadata } from "@/lib/article/types";
 
 
 
-export function ArticleHeader({ metadata, description }: {
+export async function ArticleHeader({ metadata, description }: {
 	metadata: ArticleMetadata;
 	description: React.ReactNode;
 }) {
-	const locale = useLocale();
-	const format = useFormatter();
-	const t = useTranslations("articles");
+	const [locale, format, t] = await Promise.all([
+		getLocale(),
+		getFormatter(),
+		getTranslations("articles"),
+	]);
 
 	const { tags, title } = metadata;
 	const image = metadata.image || "https://img.ritmo.dev/placeholder.webp";
@@ -55,7 +42,7 @@ export function ArticleHeader({ metadata, description }: {
 					className="-ml-2.5 h-full pl-2.5 pr-3"
 					variant="hover"
 				>
-					<ArrowUUpLeftIcon />
+					<IconArrowBackUp />
 					{t("back")}
 				</Link>
 				<ArticleActions />
@@ -97,64 +84,5 @@ export function ArticleHeader({ metadata, description }: {
 				</div>
 			</div>
 		</header>
-	);
-}
-
-function ArticleActions() {
-	const { copy, copied } = useCopy();
-	const t = useTranslations("articles");
-
-	async function handleShare() {
-		const url = location.href;
-
-		try {
-			if (navigator.share) {
-				await navigator.share({
-					title: document.title,
-					url,
-				});
-			} else await copy(url);
-		} catch { }
-	}
-
-	return (
-		<div className="flex items-center text-muted-foreground">
-			<TooltipProvider>
-				<Tooltip>
-					<TooltipTrigger render={
-						<Button
-							variant="ghost"
-							size="icon"
-							onClick={async () => await copy(location.href)}
-							aria-label={t("copy_link")}
-						/>
-					}>
-						<AnimatePresence mode="popLayout" initial={false}>
-							{copied
-								? <AnimatedIcon key="check"><CheckIcon /></AnimatedIcon>
-								: <AnimatedIcon key="link"><LinkSimpleIcon /></AnimatedIcon>}
-						</AnimatePresence>
-					</TooltipTrigger>
-					<TooltipContent>
-						{t("copy_link")}
-					</TooltipContent>
-				</Tooltip>
-				<Tooltip>
-					<TooltipTrigger render={
-						<Button
-							variant="ghost"
-							size="icon"
-							onClick={handleShare}
-							aria-label={t("share")}
-						/>
-					}>
-						<ExportIcon />
-					</TooltipTrigger>
-					<TooltipContent>
-						{t("share")}
-					</TooltipContent>
-				</Tooltip>
-			</TooltipProvider>
-		</div>
 	);
 }

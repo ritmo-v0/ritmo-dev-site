@@ -1,3 +1,4 @@
+import { cache } from "react";
 import wretch from "wretch";
 import { getArticleLegacy } from "./legacy";
 import { ensureError } from "@/lib/fetch/response";
@@ -20,7 +21,7 @@ const HackMDPublicAPI = wretch("https://api.hackmd.io/v1");
 
 
 
-export async function getArticles(): Promise<NoteOverview[]> {
+export const getArticles = cache(async (): Promise<NoteOverview[]> => {
 	try {
 		const articles = await HackMDInternalAPI
 			.get("/@Ritmo/notes")
@@ -37,9 +38,9 @@ export async function getArticles(): Promise<NoteOverview[]> {
 		error.message = `[${status}] Failed to fetch articles`;
 		throw error;
 	}
-}
+});
 
-export async function getArticle(articleId: string): Promise<Article> {
+export const getArticle = cache(async (articleId: string): Promise<Article> => {
 	try {
 		// const [note, image] = await Promise.all([
 		// 	getNote(articleId),
@@ -69,7 +70,7 @@ export async function getArticle(articleId: string): Promise<Article> {
 		error.message = `[${status}] Failed to fetch article \`${articleId}\``;
 		throw error;
 	}
-}
+});
 
 async function _getNote(shortId: string): Promise<Note> {
 	try {
