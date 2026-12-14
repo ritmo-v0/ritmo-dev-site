@@ -20,7 +20,7 @@
 
 ### [工具](https://ritmo.dev/tools)
 
-#### [EMOMOMO <img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f609.svg" width="16" style="vertical-align: -0.2em;">](https://ritmo.dev/tools/emomomo)
+#### [EMOMOMO <img src="./public/tools/emomomo/icon.svg" width="16" style="vertical-align: -0.2em;">](https://ritmo.dev/tools/emomomo)
 
 一個表情符號選擇器，只需點擊一下即可複製表情符號；還附有一個文字區域，可以輸入文字並預覽與已複製表情符號的搭配效果。支援 Twemoji 和膚色篩選。
 
@@ -28,13 +28,13 @@
 
 命名自 Ras 的歌曲 [EMOMOMO](https://youtu.be/F5GjEwI8wEA)（MV 由 yama_ko 製作）。
 
-![EMOMOMO](https://img.ritmo.dev/tools/emomomo/thumbnail.webp)
+![EMOMOMO](./public/tools/emomomo/image.png)
 
 #### [Tempus](https://ritmo.dev/tools/tempus)
 
 一個 BPM 測量工具，靈感來自 [Rich Reel](https://www.all8.com/rich.htm) 的 [Tap for Beats Per Minute](https://www.all8.com/tools/bpm.htm)。自從我開始為節奏遊戲製作自製譜面以來便一直使用它，卻一直夢想著有一天學會前端開發後，能為它打造好看的外觀並加入更多功能。
 
-![Tempus](https://img.ritmo.dev/tools/tempus/thumbnail.webp)
+![Tempus](./public/tools/tempus/image.png)
 
 ### 雜項
 
@@ -42,7 +42,7 @@
 
 一個散發著惡臭的時鐘，在 `2025-05-14T19:19:00.810` 準時停下。
 
-![INM Clock](https://img.ritmo.dev/stuff/inm-clock/thumbnail.webp)
+![INM Clock](./public/stuff/inm-clock/image.png)
 
 #### [7sRef.exe](https://ritmo.dev/stuff/7sref)
 

@@ -1,5 +1,5 @@
 "use client";
-// import { useMyGOStore } from "@/lib/store/mygo";
+// import { useMyGOStore } from "@/lib/mygo/store";
 
 
 

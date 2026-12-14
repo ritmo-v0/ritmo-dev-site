@@ -17,8 +17,8 @@ export function Container({
 			{
 				style: { "--max-width": `${width}px` } as React.CSSProperties,
 				className: cn(
-					"@container mx-auto max-inline-[calc(var(--max-width)+var(--padding)*2)]",
-					"[--padding:--spacing(4)] sm:[--padding:--spacing(8)] px-(--padding)",
+					"@container mx-auto w-full max-inline-[calc(var(--max-width)+var(--padding)*2)]",
+					"[--padding:--spacing(4)] px-(--padding)",
 					className,
 				),
 			},

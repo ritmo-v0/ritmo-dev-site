@@ -12,8 +12,6 @@ export default function robots(): MetadataRoute.Robots {
 			allow: "/",
 			disallow: [
 				"/mygo/",
-				"/stuff/boss3/",
-				"/stuff/chuni-wiki/",
 			],
 		},
 		sitemap: `${getBaseUrl().origin}/sitemap.xml`,

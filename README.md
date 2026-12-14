@@ -20,7 +20,7 @@ Articles about travel, development, and thoughts on various works.
 
 ### [Tools](https://ritmo.dev/tools)
 
-#### [EMOMOMO <img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f609.svg" width="16" style="vertical-align: -0.2em;">](https://ritmo.dev/tools/emomomo)
+#### [EMOMOMO <img src="./public/tools/emomomo/icon.svg" width="16" style="vertical-align: -0.2em;">](https://ritmo.dev/tools/emomomo)
 
 An emoji picker that allows you to copy emojis by just one click; it also has a textarea that allows typing and previewing the looks along with the emojis copied into. Supports Twemoji and skin tone filtering.
 
@@ -28,13 +28,13 @@ A cron job is written to periodically parse the [latest set of Unicode emojis](h
 
 Named after the song [EMOMOMO](https://youtu.be/F5GjEwI8wEA) by Ras (MV by yama_ko).
 
-![EMOMOMO](https://img.ritmo.dev/tools/emomomo/thumbnail.webp)
+![EMOMOMO](./public/tools/emomomo/image.png)
 
 #### [Tempus](https://ritmo.dev/tools/tempus)
 
 A BPM measuring tool inspired from [Tap for Beats Per Minute](https://www.all8.com/tools/bpm.htm) by [Rich Reel](https://www.all8.com/rich.htm). Been using it since I started writing custom rhythm game charts, but always dreamed of giving it a good look and more functionality one day when I learn front-end.
 
-![Tempus](https://img.ritmo.dev/tools/tempus/thumbnail.webp)
+![Tempus](./public/tools/tempus/image.png)
 
 ### Stuff
 
@@ -42,7 +42,7 @@ A BPM measuring tool inspired from [Tap for Beats Per Minute](https://www.all8.c
 
 A clock, giving off a terrible stench, that stops at exactly `2025-05-14T19:19:00.810`.
 
-![INM Clock](https://img.ritmo.dev/stuff/inm-clock/thumbnail.webp)
+![INM Clock](./public/stuff/inm-clock/image.png)
 
 #### [7sRef.exe](https://ritmo.dev/stuff/7sref)
 

@@ -5,13 +5,16 @@ import { generatePageTitle, generateSocialMetadata } from "@/lib/seo/utils";
 import type { Metadata } from "next";
 
 // Constants & Variables
-const url = "/tools/emomomo";
+import { ICON_APPLE_PATH, ICON_PATH } from "@/lib/seo/images";
+import { getToolImagePath, getToolPath } from "@/lib/seo/tools";
+const TOOL_ID = "emomomo";
 
 // Metadata
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations("tools.emomomo");
 	const title = t("title");
 	const description = t("description");
+	const url = getToolPath(TOOL_ID);
 
 	return {
 		title,
@@ -20,11 +23,11 @@ export async function generateMetadata(): Promise<Metadata> {
 			title: generatePageTitle({ title }),
 			description,
 			url,
-			images: [`${url}/image.png`],
+			images: [getToolImagePath(TOOL_ID)],
 		}),
 		icons: {
-			icon: [{ url: `${url}/icon.svg` }],
-			apple: [{ url: `${url}/apple-icon.png` }],
+			icon: [{ url: `${url}${ICON_PATH}` }],
+			apple: [{ url: `${url}${ICON_APPLE_PATH}` }],
 		},
 	};
 }
@@ -34,12 +37,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function EmomomoLayout(
 	{ children }: LayoutProps<"/[locale]/tools/emomomo">
 ) {
-	const t = await getTranslations("tools.emomomo");
-
-	return (
-		<>
-			<h1 className="sr-only">{t("title")}</h1>
-			{children}
-		</>
-	);
+	return children;
 }

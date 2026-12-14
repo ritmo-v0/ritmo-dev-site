@@ -1,7 +1,7 @@
 // Constants & Variables
 const isDev = process.env.NODE_ENV === "development";
 
-const CDN_RITMO_DEV = "https://img.ritmo.dev";
+export const RITMO_DEV_CDN = "https://cdn.ritmo.dev";
 const MUX_VIDEO = "https://*.mux.com";
 
 const CSP_DIRECTIVES = {
@@ -13,7 +13,7 @@ const CSP_DIRECTIVES = {
 	],
 	"connect-src": [
 		"'self'",
-		CDN_RITMO_DEV,
+		RITMO_DEV_CDN,
 		MUX_VIDEO,
 	],
 	"worker-src": ["'self'", "blob:"],

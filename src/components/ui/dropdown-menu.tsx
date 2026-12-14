@@ -46,7 +46,7 @@ function DropdownMenuContent({
 				<MenuPrimitive.Popup
 					data-slot="dropdown-menu-content"
 					className={cn(
-						"min-w-3xs max-h-(--available-height) w-(--anchor-width) p-2 text-popover-foreground ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none rounded-3xl shadow-lg overflow-x-hidden overflow-y-auto data-closed:overflow-hidden",
+						"min-w-3xs max-h-(--available-height) w-(--anchor-width) p-2 text-popover-foreground ring ring-foreground/5 dark:ring-foreground/10 outline-none rounded-3xl shadow-lg overflow-x-hidden overflow-y-auto data-closed:overflow-hidden",
 						"bg-popover/80 supports-backdrop-filter:backdrop-blur-md supports-backdrop-filter:backdrop-saturate-150",
 						"transition-[transform,scale,opacity] data-instant:transition-none origin-(--transform-origin)",
 						"data-starting-style:scale-90 data-starting-style:opacity-0",
@@ -143,7 +143,7 @@ function DropdownMenuSubContent({
 		<DropdownMenuContent
 			data-slot="dropdown-menu-sub-content"
 			className={cn(
-				"min-w-36 w-auto p-2 bg-popover text-popover-foreground ring-1 ring-foreground/5 dark:ring-foreground/10 rounded-3xl shadow-lg",
+				"min-w-36 w-auto p-2 bg-popover text-popover-foreground ring ring-foreground/5 dark:ring-foreground/10 rounded-3xl shadow-lg",
 				"bg-popover/80 supports-backdrop-filter:backdrop-blur-md supports-backdrop-filter:backdrop-saturate-150",
 				"transition-[transform,scale,opacity] data-instant:transition-none origin-(--transform-origin)",
 				"data-starting-style:scale-95 data-starting-style:opacity-0",

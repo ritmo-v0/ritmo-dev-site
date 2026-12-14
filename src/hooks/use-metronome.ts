@@ -10,8 +10,9 @@ type BeatType = "downbeat" | "upbeat";
 type TimeSignature = { numerator: number, denominator: number };
 
 // Constants & Variables
-const DOWNBEAT_URL = "https://img.ritmo.dev/tools/tempus/downbeat.mp3";
-const UPBEAT_URL = "https://img.ritmo.dev/tools/tempus/upbeat.mp3";
+import { RITMO_DEV_CDN } from "@/lib/csp";
+const DOWNBEAT_URL = `${RITMO_DEV_CDN}/tools/tempus/downbeat.mp3`;
+const UPBEAT_URL = `${RITMO_DEV_CDN}/tools/tempus/upbeat.mp3`;
 const LOOKAHEAD_MS = 25;
 const SCHEDULE_AHEAD_S = 0.1;
 

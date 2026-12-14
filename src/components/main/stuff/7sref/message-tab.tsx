@@ -20,9 +20,10 @@ import { TabsContent } from "@/components/ui/tabs";
 import type { SevensRefMessage } from "@/lib/7sref/types";
 
 // Constants & Variables
-const MAIMAI_AVATAR_URL = "https://img.ritmo.dev/stuff/7sref/avatar-maimai.jpg";
-const ACID_AVATAR_URL = "https://img.ritmo.dev/stuff/7sref/avatar-acid.jpg";
-const RITMO_AVATAR_URL = "https://img.ritmo.dev/stuff/7sref/avatar-ritmo.webp";
+import { RITMO_DEV_CDN } from "@/lib/csp";
+const MAIMAI_AVATAR_URL = `${RITMO_DEV_CDN}/stuff/7sref/avatar-maimai.jpg`;
+const ACID_AVATAR_URL = `${RITMO_DEV_CDN}/stuff/7sref/avatar-acid.jpg`;
+const PLAYER_AVATAR_URL = `${RITMO_DEV_CDN}/stuff/7sref/avatar-player.webp`;
 
 
 
@@ -70,7 +71,7 @@ function SRMessage({
 			side={message.role === "player" ? "right" : "left"}
 			avatarSrc={match(message.role)
 				.with("maimai", () => MAIMAI_AVATAR_URL)
-				.with("player", () => RITMO_AVATAR_URL)
+				.with("player", () => PLAYER_AVATAR_URL)
 				.with("acid", () => ACID_AVATAR_URL)
 				.exhaustive()
 			}

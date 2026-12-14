@@ -1,14 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { generatePageTitle, generateSocialMetadata } from "@/lib/seo/utils";
 
-// Components & UI
-import { Container } from "@/components/ui/container";
-
 // Types & Interfaces
 import type { Metadata } from "next";
 
 // Constants & Variables
-import { ARTICLES_PAGE_PATH } from "@/lib/seo/articles";
+import { ARTICLES_LANGUAGE, ARTICLES_PAGE_PATH } from "@/lib/seo/articles";
 
 // Metadata
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 			title,
 			description,
 			url: ARTICLES_PAGE_PATH,
-			locale: "zh_TW",
+			locale: ARTICLES_LANGUAGE,
 		}),
 	};
 }
@@ -37,8 +34,8 @@ export default function ArticlesLayout(
 	{ children }: LayoutProps<"/[locale]/articles">
 ) {
 	return (
-		<Container className="my-16" width={720}>
+		<div className="my-16">
 			{children}
-		</Container>
+		</div>
 	);
 }

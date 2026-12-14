@@ -542,9 +542,9 @@
 	{
 		"role": "acid",
 		"content": {
-			"ja": "![LINK ERROR](https://img.ritmo.dev/stuff/7sref/link-error.jpg)",
-			"zh-TW": "![LINK ERROR](https://img.ritmo.dev/stuff/7sref/link-error.jpg)",
-			"en": "![LINK ERROR](https://img.ritmo.dev/stuff/7sref/link-error.jpg)"
+			"ja": "![LINK ERROR](https://cdn.ritmo.dev/stuff/7sref/link-error.jpg)",
+			"zh-TW": "![LINK ERROR](https://cdn.ritmo.dev/stuff/7sref/link-error.jpg)",
+			"en": "![LINK ERROR](https://cdn.ritmo.dev/stuff/7sref/link-error.jpg)"
 		},
 		"timestamp": "2025-07-13T00:46:00.000Z"
 	},
@@ -893,9 +893,9 @@
 	{
 		"role": "player",
 		"content": {
-			"ja": "![メッセージを確認する](https://img.ritmo.dev/stuff/7sref/check-message.jpg)",
-			"zh-TW": "![確認訊息](https://img.ritmo.dev/stuff/7sref/check-message.jpg)",
-			"en": "![Check message](https://img.ritmo.dev/stuff/7sref/check-message.jpg)"
+			"ja": "![メッセージを確認する](https://cdn.ritmo.dev/stuff/7sref/check-message.jpg)",
+			"zh-TW": "![確認訊息](https://cdn.ritmo.dev/stuff/7sref/check-message.jpg)",
+			"en": "![Check message](https://cdn.ritmo.dev/stuff/7sref/check-message.jpg)"
 		},
 		"timestamp": "2025-07-25T11:24:00.000Z"
 	},
@@ -911,9 +911,9 @@
 	{
 		"role": "acid",
 		"content": {
-			"ja": "![THANK YOU FOR PLAYING](https://img.ritmo.dev/stuff/7sref/thank-you-for-playing.jpg)",
-			"zh-TW": "![THANK YOU FOR PLAYING](https://img.ritmo.dev/stuff/7sref/thank-you-for-playing.jpg)",
-			"en": "![THANK YOU FOR PLAYING](https://img.ritmo.dev/stuff/7sref/thank-you-for-playing.jpg)"
+			"ja": "![THANK YOU FOR PLAYING](https://cdn.ritmo.dev/stuff/7sref/thank-you-for-playing.jpg)",
+			"zh-TW": "![THANK YOU FOR PLAYING](https://cdn.ritmo.dev/stuff/7sref/thank-you-for-playing.jpg)",
+			"en": "![THANK YOU FOR PLAYING](https://cdn.ritmo.dev/stuff/7sref/thank-you-for-playing.jpg)"
 		},
 		"timestamp": "2025-07-25T11:24:00.000Z"
 	}

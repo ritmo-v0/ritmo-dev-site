@@ -17,7 +17,7 @@ export const ARTICLES_LANGUAGE = "zh-TW" as const;
 
 
 
-export function generateArticlesPageJsonLd({ title, description }: {
+export function generateBlogPageJsonLd({ title, description }: {
 	title: string;
 	description: string;
 }): CollectionPage {
@@ -46,7 +46,7 @@ export function generateBlogJsonLd({ title, description, articles }: {
 		author: { "@id": PERSON_ID },
 		publisher: { "@id": PERSON_ID },
 		inLanguage: ARTICLES_LANGUAGE,
-		blogPost: articles.map(article => generateArticleJsonLd({
+		blogPost: articles.map(article => generateBlogPostingJsonLd({
 			articleId: article.shortId,
 			metadata: {
 				title: article.title,
@@ -62,7 +62,7 @@ export function generateBlogJsonLd({ title, description, articles }: {
 	};
 }
 
-export function generateArticlePageJsonLd({ articleId }: {
+export function generateBlogPostingPageJsonLd({ articleId }: {
 	articleId: string;
 }): WebPage {
 	return {
@@ -79,7 +79,7 @@ export function generateArticlePageJsonLd({ articleId }: {
 	};
 }
 
-export function generateArticleJsonLd({ articleId, metadata }: {
+export function generateBlogPostingJsonLd({ articleId, metadata }: {
 	articleId: string;
 	metadata: ArticleMetadata;
 }): BlogPosting {

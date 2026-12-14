@@ -5,27 +5,28 @@ import { generatePageTitle, generateSocialMetadata } from "@/lib/seo/utils";
 import type { Metadata } from "next";
 
 // Constants & Variables
-const title = "Xaleid◆scopiX";
-const description = `
-Acid saved Ris who had gone out of control, and crossed the seven doors and worlds.
-Eventually, a rain of jewels began to fall, and each kaleidoscope reflected it.
-Please take a look at the next world and extra track woven by them who have overcome everything.
-`.trim();
-const url = "/stuff/7sref/xaleidscopix";
+import {
+	XALEIDSCOPIX_DESCRIPTION,
+	XALEIDSCOPIX_TITLE,
+} from "@/lib/7sref/xaleidscopix";
+import { OG_IMAGE_PATH } from "@/lib/seo/images";
 
 // Metadata
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations("stuff.7sref");
-	const parentTitle = t("title");
+	const title = XALEIDSCOPIX_TITLE;
+	const suffix = t("title");
+	const description = XALEIDSCOPIX_DESCRIPTION;
+	const url = "/stuff/7sref/xaleidscopix";
 
 	return {
 		title,
 		description,
 		...generateSocialMetadata({
-			title: generatePageTitle({ title, suffix: parentTitle }),
+			title: generatePageTitle({ title, suffix }),
 			description,
 			url,
-			images: [`${url}/image.jpg`],
+			images: [`${url}${OG_IMAGE_PATH}`],
 		}),
 	};
 }
@@ -35,10 +36,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function XaleidscopiXLayout(
 	{ children }: LayoutProps<"/[locale]/stuff/7sref/xaleidscopix">
 ) {
-	return (
-		<>
-			<h1 className="sr-only">{title}</h1>
-			{children}
-		</>
-	);
+	return children;
 }

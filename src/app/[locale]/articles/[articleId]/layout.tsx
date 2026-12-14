@@ -1,11 +1,13 @@
-import { generatePageTitle, generateSocialMetadata } from "@/lib/seo/utils";
+import { getTranslations } from "next-intl/server";
 import { getArticle, getArticles } from "@/lib/article/utils";
 import { getArticlePath } from "@/lib/seo/articles";
+import { generatePageTitle, generateSocialMetadata } from "@/lib/seo/utils";
 
 // Types & Interfaces
 import type { Metadata } from "next";
 
 // Constants & Variables
+import { PERSON_NAME } from "@/lib/seo";
 import { ARTICLES_LANGUAGE } from "@/lib/seo/articles";
 
 // Metadata
@@ -28,15 +30,26 @@ export async function generateMetadata(
 				title: generatePageTitle({ title }),
 				description,
 				url,
-				locale: ARTICLES_LANGUAGE,
 				images: article.metadata.image,
+				authors: [PERSON_NAME],
+				publishedTime: new Date(article.metadata.publishedAt).toISOString(),
+				modifiedTime: new Date(article.metadata.updatedAt).toISOString(),
+				tags: article.metadata.tags,
+				locale: ARTICLES_LANGUAGE,
 				alternates: {
 					types: { "text/markdown": `${url}.md` },
 				},
 			}),
 		};
 	} catch {
-		return {};
+		const t = await getTranslations("articles.not_found");
+		return {
+			title: t("title"),
+			robots: {
+				index: false,
+				follow: false,
+			},
+		};
 	}
 }
 
@@ -47,7 +60,6 @@ export async function generateStaticParams() {
 }
 
 // Route Segment Config
-export const dynamicParams = false;
 export const revalidate = 86400;  // 1d
 
 

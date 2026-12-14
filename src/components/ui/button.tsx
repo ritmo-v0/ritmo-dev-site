@@ -8,8 +8,8 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button";
 
 const buttonVariants = cva(
 	[
-		"group/button shrink-0 inline-flex items-center justify-center bg-clip-padding font-medium text-sm outline-transparent outline-offset-2 rounded-full transition select-none whitespace-nowrap",
-		"active:not-aria-[haspopup]:translate-y-px",
+		"group/button shrink-0 inline-flex items-center justify-center bg-clip-padding font-medium text-sm outline-transparent outline-offset-2 rounded-full transition select-none whitespace-nowrap will-change-transform",
+		"data-copied:text-foreground active:not-aria-[haspopup]:scale-97",
 		"focus-visible:outline-2 focus-visible:outline-primary",
 		"aria-invalid:outline-2 aria-invalid:outline-destructive",
 		"disabled:opacity-50 disabled:pointer-events-none",
@@ -21,7 +21,7 @@ const buttonVariants = cva(
 				default: "bg-primary text-primary-foreground hover:bg-primary/80",
 				secondary: "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
 				destructive: "bg-destructive/10 dark:bg-destructive/20 text-destructive hover:bg-destructive/20 dark:hover:bg-destructive/30 focus-visible:outline-2 focus-visible:outline-destructive",
-				outline: "bg-background dark:bg-transparent border-border dark:border-input dark:backdrop-blur-md hover:bg-muted dark:hover:bg-input/30 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+				outline: "bg-background dark:bg-transparent border border-border dark:border-input dark:backdrop-blur-md hover:bg-muted dark:hover:bg-input/30 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
 				ghost: "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 data-active:bg-muted data-active:text-accent-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
 				link: "text-primary underline-offset-4 hover:underline",
 				nothing: "",

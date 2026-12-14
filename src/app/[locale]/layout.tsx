@@ -4,7 +4,7 @@ import { getBaseUrl } from "@/lib/utils";
 import { generatePageTitle, generateSocialMetadata } from "@/lib/seo/utils";
 
 // next-intl
-// import { getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { routing } from "@/lib/i18n/routing";
 
@@ -24,33 +24,21 @@ import {
 	Noto_Sans_TC,
 	Noto_Serif_TC,
 } from "next/font/google";
-const UncutSans = localFont({
-	src: "../fonts/UncutSans.woff2",
-	weight: "300 700",
+const Allo = localFont({
+	src: [
+		{ path: "../fonts/Allo.woff2", weight: "100 900", style: "normal" },
+		{ path: "../fonts/Allo-Oblique.woff2", weight: "400", style: "italic" },
+		{ path: "../fonts/Allo-SemiBoldOblique.woff2", weight: "600", style: "italic" },
+	],
 	display: "swap",
-	variable: "--font-uncut-sans",
+	variable: "--font-allo",
 	adjustFontFallback: false,
 	declarations: [
-		{ prop: "size-adjust", value: "108.5%" },
-		{ prop: "ascent-override", value: "106.91%" },  // 116.0 ÷ 1.085
-		{ prop: "descent-override", value: "26.54%" },  //  28.8 ÷ 1.085
+		{ prop: "size-adjust", value: "101%" },
+		{ prop: "ascent-override", value: "114.85%" },  // 116.0 ÷ 1.01
+		{ prop: "descent-override", value: "28.51%" },  //  28.8 ÷ 1.01
 		{ prop: "line-gap-override", value: "0%" },
 	],
-});
-const Inter = localFont({
-	src: [
-		{
-			path: "../fonts/Inter.woff2",
-			style: "normal",
-		},
-		{
-			path: "../fonts/Inter-Italic.woff2",
-			style: "italic",
-		},
-	],
-	weight: "100 900",
-	display: "swap",
-	variable: "--font-inter",
 });
 const IbarraRealNova = localFont({
 	src: [
@@ -112,12 +100,18 @@ import type { Metadata } from "next";
 
 // Constants & Variables
 import {
-	PAGE_TITLE_SUFFIX,
 	PERSON_JSON_LD,
+	WEBSITE_DESCRIPTION,
+	WEBSITE_NAME,
 	WEBSITE_JSON_LD,
 } from "@/lib/seo";
-const title = PAGE_TITLE_SUFFIX;
-const description = "<PersonalWebsite />";
+import {
+	ICON_APPLE_PATH,
+	ICON_DARK_PATH,
+	ICON_PATH,
+} from "@/lib/seo/images";
+const title = WEBSITE_NAME;
+const description = WEBSITE_DESCRIPTION;
 const url = "/";
 const isProd = process.env.NODE_ENV === "production";
 
@@ -131,8 +125,11 @@ export const metadata: Metadata = {
 	description,
 	...generateSocialMetadata({ title, description, url }),
 	icons: {
-		icon: [{ url: "/icon.svg" }],
-		apple: [{ url: "/apple-icon.png" }],
+		icon: [
+			{ url: ICON_PATH },
+			{ url: ICON_DARK_PATH, media: "(prefers-color-scheme: dark)" },
+		],
+		apple: [{ url: ICON_APPLE_PATH }],
 	},
 	robots: {
 		index: true,
@@ -162,8 +159,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
 			lang={locale}
 			data-scroll-behavior="smooth"
 			className={cn(
-				UncutSans.variable,
-				Inter.variable,
+				Allo.variable,
 				IbarraRealNova.variable,
 				JetBrainsMono.variable,
 				NotoSansJP.variable,
@@ -173,21 +169,19 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
 			suppressHydrationWarning
 		>
 			<head>
-				{/* <script
-					src="//unpkg.com/react-scan/dist/auto.global.js"
-					crossOrigin="anonymous" async
-				/> */}
 				<link rel="describedby" href="/llms.txt" />
 				<JsonLd data={[PERSON_JSON_LD, WEBSITE_JSON_LD]} />
 			</head>
-			<body>
-				<Providers>
-					<div className="grid grid-rows-[1fr_auto] min-h-svh isolate">
-						<Navbar />
-						<div>{children}</div>
-						<Footer />
-					</div>
-				</Providers>
+			<body className="[--navbar-height:--spacing(16)]">
+				<NextIntlClientProvider>
+					<Providers>
+						<div className="grid grid-rows-[1fr_auto] min-h-svh isolate">
+							<Navbar />
+							<div>{children}</div>
+							<Footer />
+						</div>
+					</Providers>
+				</NextIntlClientProvider>
 				{isProd && <Analytics />}
 				{isProd && <SpeedInsights />}
 			</body>

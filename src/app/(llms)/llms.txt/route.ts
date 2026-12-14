@@ -4,7 +4,7 @@ import { getArticles } from "@/lib/article/utils";
 import type { NoteOverview } from "@/lib/article/types";
 
 // Constants & Variables
-import { PAGE_TITLE_SUFFIX } from "@/lib/seo";
+import { WEBSITE_NAME } from "@/lib/seo";
 
 // Route Segment Config
 export const revalidate = 86400;  // 1d
@@ -14,7 +14,7 @@ export const revalidate = 86400;  // 1d
 export async function GET() {
 	const articles = await getArticles();
 	const llmsTxt = [
-		`# ${PAGE_TITLE_SUFFIX}`,
+		`# ${WEBSITE_NAME}`,
 		"> Ritmo（里莫）的個人網站，以繁體中文撰寫的文章為主。",
 		"## Articles",
 		"遊記、開發筆記、作品雜感，以及其他種種。每篇文章都有 Markdown 版本，也可以對文章網址送出 `Accept: text/markdown` 取得。",

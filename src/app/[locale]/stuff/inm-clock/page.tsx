@@ -19,7 +19,7 @@ import { RefreshCw } from "lucide-react";
 // Constants & Variables
 import { ASCII_ART } from "@/lib/inm-clock/ascii-art";
 import {
-	TRANSITION_200_25,
+	TRANSITION_200_30,
 	TRANSITION_500_100,
 	getContainerVariants,
 	getChildVariants,
@@ -120,7 +120,7 @@ function Clock({ time }: { time: Date }) {
 					className="w-[1ch]"
 					variants={getChildVariants(
 						{ opacity: 0, y: "1ch", filter: "blur(4px)" },
-						{ opacity: 1, y: 0, filter: "blur(0px)", transition: TRANSITION_200_25 }
+						{ opacity: 1, y: 0, filter: "blur(0px)", transition: TRANSITION_200_30 }
 					)}
 				>
 					{char}
@@ -137,7 +137,7 @@ function TimeDiff({ timeDiff }: { timeDiff: string }) {
 			initial="hidden" animate="visible"
 			variants={getChildVariants(
 				{ opacity: 0, filter: "blur(4px)" },
-				{ opacity: 1, filter: "blur(0px)", transition: { ...TRANSITION_200_25, delay: 0.4 } }
+				{ opacity: 1, filter: "blur(0px)", transition: { ...TRANSITION_200_30, delay: 0.4 } }
 			)}
 		>
 			{timeDiff}

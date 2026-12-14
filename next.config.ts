@@ -4,7 +4,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 import type { NextConfig } from "next";
 
 // Constants & Variables
-import { CSP_HEADER_VALUE } from "@/lib/csp";
+import { CSP_HEADER_VALUE, RITMO_DEV_CDN } from "@/lib/csp";
 
 // Config
 const config: NextConfig = {
@@ -41,10 +41,12 @@ const config: NextConfig = {
 	devIndicators: false,
 	images: {
 		remotePatterns: [
-			new URL("https://img.ritmo.dev/**"),
+			new URL(`${RITMO_DEV_CDN}/**`),
 			new URL("https://hackmd.io/_uploads/**"),
 		],
-		deviceSizes: [640, 828, 1080, 1200],
+		localPatterns: [{ pathname: "/**", search: "" }],
+		deviceSizes: [828, 1200, 1440],
+		imageSizes: [],
 		formats: ["image/webp"],
 		minimumCacheTTL: 2678400,  // 31d
 		qualities: [75],

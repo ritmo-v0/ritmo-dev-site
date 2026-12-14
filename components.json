@@ -9,7 +9,7 @@
 		"baseColor": "zinc",
 		"cssVariables": true
 	},
-	"iconLibrary": "phosphor",
+	"iconLibrary": "tabler",
 	"aliases": {
 		"components": "@/components",
 		"utils": "@/lib/utils",

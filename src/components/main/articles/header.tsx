@@ -1,18 +1,20 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { isBadgeVariant } from "@/lib/article/utils";
-import { cn } from "cn";
 
 // Components & UI
-import Image from "next/image";
 import { ArticleActions } from "./actions";
+import { H1, Image, Link } from "@/components/typography";
 import { Badge } from "@/components/ui/badge";
-import { H1, Link, Muted } from "@/components/typography";
 
 // Icons & Images
 import { IconArrowBackUp } from "@tabler/icons-react";
 
 // Types & Interfaces
 import type { ArticleMetadata } from "@/lib/article/types";
+
+// Constants & Variables
+import { RITMO_DEV_CDN } from "@/lib/csp";
+import { ARTICLES_PAGE_PATH } from "@/lib/seo/articles";
 
 
 
@@ -27,22 +29,23 @@ export async function ArticleHeader({ metadata, description }: {
 	]);
 
 	const { tags, title } = metadata;
-	const image = metadata.image || "https://img.ritmo.dev/placeholder.webp";
+	const image = metadata.image || `${RITMO_DEV_CDN}/placeholder.webp`;
+	const publishedAtDate = new Date(metadata.publishedAt);
 	const publishedAt = format.dateTime(
-		new Date(metadata.publishedAt),
+		publishedAtDate,
 		locale === "en" ? "short" : "numeric"
 	);
 
 	return (
-		<header id="header" className="grid gap-6">
+		<header id="header" className="grid gap-4">
 			{/* Actions */}
 			<div className="flex items-center justify-between gap-4">
 				<Link
-					href="/articles"
-					className="-ml-2.5 h-full pl-2.5 pr-3"
+					href={ARTICLES_PAGE_PATH}
 					variant="hover"
+					className="-ml-3 h-10 pl-3 pr-4"
 				>
-					<IconArrowBackUp />
+					<IconArrowBackUp aria-hidden />
 					{t("back")}
 				</Link>
 				<ArticleActions />
@@ -51,19 +54,21 @@ export async function ArticleHeader({ metadata, description }: {
 			{/* OG Image */}
 			<Image
 				src={image}
-				alt={title}
-				className={cn(
-					"aspect-video rounded-2xl shadow-lg object-cover",
-					"select-none pointer-events-none",
-				)}
-				sizes="(max-width: 64rem) 100vw, 720px"
-				width={720}
-				height={405}
+				alt=""
+				sizes="(max-width: 47rem) calc(100vw - 2rem), 720px"
+				width={720} height={405}
 				loading="eager"
 				fetchPriority="high"
 			/>
 
 			{/* Metadata */}
+			<H1 className="m-0 lg:text-4xl/tight">{title}</H1>
+			<div
+				className="text-muted-foreground *:leading-relaxed"
+				data-description
+			>
+				{description}
+			</div>
 			<div className="flex items-center gap-4">
 				<div className="flex gap-2">
 					{tags.map(tag => (
@@ -75,13 +80,12 @@ export async function ArticleHeader({ metadata, description }: {
 						</Badge>
 					))}
 				</div>
-				<Muted className="text-xs">{publishedAt}</Muted>
-			</div>
-			<div className="grid gap-3">
-				<H1 className="lg:text-4xl text-balance">{title}</H1>
-				<div className="text-muted-foreground" data-description>
-					{description}
-				</div>
+				<time
+					className="text-sm text-muted-foreground"
+					dateTime={publishedAtDate.toISOString()}
+				>
+					{publishedAt}
+				</time>
 			</div>
 		</header>
 	);

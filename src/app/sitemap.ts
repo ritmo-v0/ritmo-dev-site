@@ -8,6 +8,9 @@ import type { MetadataRoute } from "next";
 // Constants & Variables
 import { ARTICLES_PAGE_URL } from "@/lib/seo/articles";
 
+// Route Segment Config
+export const revalidate = 86400;  // 1d
+
 
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

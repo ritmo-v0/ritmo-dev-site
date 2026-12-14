@@ -26,17 +26,26 @@
 		},
 		"settings": "設定"
 	},
+	"components": {
+		"pre": {
+			"copy": "コードをコピー",
+			"copied": "コードをコピーしました"
+		}
+	},
 	"articles": {
 		"title": "記事",
 		"description": "旅行記録、開発メモ、作品の雑感など。",
 		"back": "戻る",
 		"copy_link": "リンクをコピー",
+		"copied": "コピーしました",
+		"link_copied": "リンクをコピーしました",
 		"share": "共有",
 		"share_via": "その他の方法で共有…",
-		"error": {
-			"title": "失敗",
-			"retry": "再試行",
-			"back": "戻る"
+		"not_found": {
+			"title": "リツモの洗濯機",
+			"description": "渦道、知機系統と紡がずありく。",
+			"failed": "失敗",
+			"back": "{articles}一覧に戻る"
 		}
 	},
 	"not_found": {
