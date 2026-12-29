@@ -87,7 +87,7 @@ function SelectContent({
 				<SelectPrimitive.Popup
 					data-slot="select-content"
 					className={cn(
-						"group relative w-[calc(var(--anchor-width)+3*var(--spacing))] max-h-(--available-height) text-popover-foreground ring-1 ring-foreground/5 dark:ring-foreground/10 rounded-3xl shadow-lg overflow-x-hidden overflow-y-auto",
+						"group relative w-[calc(var(--anchor-width)+3*var(--spacing))] max-h-(--available-height) text-popover-foreground ring ring-foreground/5 dark:ring-foreground/10 rounded-3xl shadow-lg overflow-x-hidden overflow-y-auto",
 						"bg-popover/80 supports-backdrop-filter:backdrop-blur-md supports-backdrop-filter:backdrop-saturate-150",
 						"transition-[transform,scale,opacity] data-[side=none]:transition-none origin-(--transform-origin)",
 						"data-starting-style:scale-90 data-starting-style:opacity-0",

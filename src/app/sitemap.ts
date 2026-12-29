@@ -7,11 +7,15 @@ import type { MetadataRoute } from "next";
 
 // Constants & Variables
 import { ARTICLES_PAGE_URL } from "@/lib/seo/articles";
+import { TOOLS_PAGE_PATH } from "@/lib/seo/tools";
+
+// Route Segment Config
+export const revalidate = 86400;  // 1d
 
 
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-	const origin = getBaseUrl().origin;
+	const ORIGIN = getBaseUrl().origin;
 
 	const articles = await getArticles();
 	const articleUrls = articles.map(article => ({
@@ -29,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 	return [
 		{
-			url: origin,
+			url: ORIGIN,
 			lastModified: new Date(),
 			changeFrequency: "yearly",
 			priority: 1,
@@ -46,19 +50,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 		// # tools/*
 		{
-			url: `${origin}/tools`,
+			url: `${ORIGIN}${TOOLS_PAGE_PATH}`,
 			lastModified: new Date("2026-04-10"),
 			changeFrequency: "monthly",
 			priority: 0.6,
 		},
 		{
-			url: `${origin}/tools/emomomo`,
+			url: `${ORIGIN}${TOOLS_PAGE_PATH}/emomomo`,
 			lastModified: new Date("2026-04-24"),
 			changeFrequency: "yearly",
 			priority: 0.6,
 		},
 		{
-			url: `${origin}/tools/tempus`,
+			url: `${ORIGIN}${TOOLS_PAGE_PATH}/tempus`,
 			lastModified: new Date("2026-10-18"),
 			changeFrequency: "yearly",
 			priority: 0.6,
@@ -67,45 +71,45 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		// # stuff/*
 		// Iroduku Pilgrimage
 		{
-			url: `${origin}/stuff/iroduku-pgm`,
+			url: `${ORIGIN}/stuff/iroduku-pgm`,
 			lastModified: new Date("2026-04-17"),
 			changeFrequency: "yearly",
 			priority: 0.3,
 		},
 		// 7sRef
 		{
-			url: `${origin}/stuff/7sref`,
+			url: `${ORIGIN}/stuff/7sref`,
 			lastModified: new Date("2026-04-10"),
 			changeFrequency: "yearly",
 			priority: 0.3,
 		},
 		{
-			url: `${origin}/stuff/7sref/arg`,
+			url: `${ORIGIN}/stuff/7sref/arg`,
 			lastModified: new Date("2026-04-10"),
 			changeFrequency: "yearly",
 			priority: 0.3,
 		},
 		{
-			url: `${origin}/stuff/7sref/yomibito-shirazu`,
+			url: `${ORIGIN}/stuff/7sref/yomibito-shirazu`,
 			lastModified: new Date("2026-04-10"),
 			changeFrequency: "yearly",
 			priority: 0.3,
 		},
 		{
-			url: `${origin}/stuff/7sref/xaleidscopix`,
+			url: `${ORIGIN}/stuff/7sref/xaleidscopix`,
 			lastModified: new Date("2026-04-10"),
 			changeFrequency: "yearly",
 			priority: 0.3,
 		},
 		{
-			url: `${origin}/stuff/7sref/refrain`,
+			url: `${ORIGIN}/stuff/7sref/refrain`,
 			lastModified: new Date("2026-04-10"),
 			changeFrequency: "yearly",
 			priority: 0.3,
 		},
 		// Other
 		{
-			url: `${origin}/stuff/inm-clock`,
+			url: `${ORIGIN}/stuff/inm-clock`,
 			lastModified: new Date("2025-05-14T19:19:00.810"),
 			changeFrequency: "yearly",
 			priority: 0.114514,

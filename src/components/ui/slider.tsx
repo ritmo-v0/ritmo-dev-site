@@ -54,7 +54,7 @@ export function Slider<TValue extends number | readonly number[] = number>({
 						index={index}
 						data-slot="slider-thumb"
 						className={cn(
-							"shrink-0 block bg-white not-dark:bg-clip-padding ring-1 ring-black/10 hover:ring-4 hover:ring-ring/30 rounded-full shadow-md transition select-none",
+							"shrink-0 block bg-white not-dark:bg-clip-padding ring ring-black/10 hover:ring-4 hover:ring-ring/30 rounded-full shadow-md transition select-none",
 							"w-6 h-4 data-vertical:w-4 data-vertical:h-6",
 							"focus-visible:ring-4 focus-visible:ring-ring/30 focus-visible:outline-hidden",
 							"disabled:opacity-50 disabled:pointer-events-none",

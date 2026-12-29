@@ -12,7 +12,7 @@ function Card({
 			data-slot="card"
 			data-size={size}
 			className={cn(
-				"@container/card group/card flex flex-col gap-(--card-spacing) py-(--card-spacing) bg-card text-sm text-card-foreground ring-1 ring-foreground/5 dark:ring-foreground/10 rounded-4xl overflow-hidden",
+				"@container/card group/card flex flex-col gap-(--card-spacing) py-(--card-spacing) bg-card text-sm text-card-foreground ring ring-foreground/5 dark:ring-foreground/10 rounded-4xl overflow-hidden",
 				"[--card-spacing:--spacing(6)] data-[size=sm]:[--card-spacing:--spacing(4)] data-[size=lg]:[--card-spacing:--spacing(8)]",
 				"has-[>img:first-child]:pt-0 *:[img:first-child]:rounded-t-4xl *:[img:last-child]:rounded-b-4xl",
 				className,

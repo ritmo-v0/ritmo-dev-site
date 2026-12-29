@@ -5,28 +5,28 @@ import { generatePageTitle, generateSocialMetadata } from "@/lib/seo/utils";
 import type { Metadata } from "next";
 
 // Constants & Variables
-const title = "ヨミビトシラズ";
-const description = `
-**********************************
-** Welcome to METAVERSE v3.0+1.0
-** Presented by Limonène
-**********************************
-`.trim();
-const url = "/stuff/7sref/yomibito-shirazu";
+import {
+	YOMIBITO_SHIRAZU_DESCRIPTION,
+	YOMIBITO_SHIRAZU_TITLE,
+} from "@/lib/7sref/yomibito-shirazu";
+import { OG_IMAGE_PATH } from "@/lib/seo/images";
 
 // Metadata
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations("stuff.7sref");
-	const parentTitle = t("title");
+	const title = YOMIBITO_SHIRAZU_TITLE;
+	const suffix = t("title");
+	const description = YOMIBITO_SHIRAZU_DESCRIPTION;
+	const url = "/stuff/7sref/yomibito-shirazu";
 
 	return {
 		title,
 		description,
 		...generateSocialMetadata({
-			title: generatePageTitle({ title, suffix: parentTitle }),
+			title: generatePageTitle({ title, suffix }),
 			description,
 			url,
-			images: [`${url}/image.jpg`],
+			images: [`${url}${OG_IMAGE_PATH}`],
 		}),
 	};
 }
@@ -36,10 +36,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function YomibitoShirazuLayout(
 	{ children }: LayoutProps<"/[locale]/stuff/7sref/yomibito-shirazu">
 ) {
-	return (
-		<>
-			<h1 className="sr-only">{title}</h1>
-			{children}
-		</>
-	);
+	return children;
 }

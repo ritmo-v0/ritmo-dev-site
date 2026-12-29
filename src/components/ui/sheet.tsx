@@ -5,7 +5,7 @@ import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
 import { Button } from "@/components/ui/button";
 
 // Icons & Images
-import { XIcon } from "@phosphor-icons/react";
+import { IconX } from "@tabler/icons-react";
 
 
 
@@ -76,6 +76,7 @@ function SheetContent({
 				{showCloseButton && (
 					<SheetPrimitive.Close
 						data-slot="sheet-close"
+						aria-label={closeLabel}
 						render={
 							<Button
 								variant="ghost"
@@ -84,8 +85,7 @@ function SheetContent({
 							/>
 						}
 					>
-						<XIcon />
-						<span className="sr-only">{closeLabel}</span>
+						<IconX aria-hidden />
 					</SheetPrimitive.Close>
 				)}
 			</SheetPrimitive.Popup>

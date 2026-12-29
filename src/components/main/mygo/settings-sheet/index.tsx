@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/sheet";
 
 // Icons & Images
-import { Settings2 } from "lucide-react";
+import { IconSettings2 } from "@tabler/icons-react";
 
 
 
@@ -25,11 +25,11 @@ export function SettingsSheet({ className }: React.ComponentProps<typeof Button>
 	return (
 		<Sheet>
 			<SheetTrigger
-				className={cn(className)}
+				className={cn("text-white/50 mix-blend-plus-lighter", className)}
 				render={<Button variant="ghost" size="icon" />}>
-				<Settings2 />
+				<IconSettings2 aria-hidden />
 			</SheetTrigger>
-			<SheetContent className="w-4/5">
+			<SheetContent className="max-xs:w-full!">
 				<SheetHeader>
 					<SheetTitle>Settings</SheetTitle>
 					<SheetDescription>Customize your own experience.</SheetDescription>

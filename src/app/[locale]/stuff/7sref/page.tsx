@@ -22,14 +22,14 @@ type SevensRefRoute = {
 
 // Constants & Variables
 import {
-	TRANSITION_200_25,
+	TRANSITION_200_30,
 	getContainerVariants,
 	getChildVariants,
 } from "@/lib/transitions";
 const CONTAINER_VARIANTS = getContainerVariants(0.12);
 const CHILDREN_VARIANTS = getChildVariants(
 	{ opacity: 0, y: 20 },
-	{ opacity: 1, y: 0, transition: TRANSITION_200_25 }
+	{ opacity: 1, y: 0, transition: TRANSITION_200_30 }
 );
 const FINAL_MESSAGE_URL = "https://info-maimai.sega.jp/7466/#:~:text=%E3%81%AF%E3%82%B3%E3%83%81%E3%83%A9-,%EF%BC%81,-twitter%E3%81%A7%E3%82%B7%E3%82%A7%E3%82%A2";
 const FINAL_MESSAGE_IMAGE_URL = "https://info-maimai.sega.jp/wp-content/uploads/2025/07/42b7a401b347a390ac8e16a95ad86045.jpg";

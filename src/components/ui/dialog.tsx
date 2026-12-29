@@ -57,7 +57,7 @@ function DialogContent({
 				data-slot="dialog-content"
 				className={cn(
 					"fixed top-1/2 inset-s-1/2 -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2",
-					"group/dialog-content grid gap-6 w-full p-6 bg-popover text-sm text-popover-foreground ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none rounded-4xl shadow-xl",
+					"group/dialog-content grid gap-6 w-full p-6 bg-popover text-sm text-popover-foreground ring ring-foreground/5 dark:ring-foreground/10 outline-none rounded-4xl shadow-xl",
 					"max-w-[calc(100%-2rem)] sm:max-w-md",
 					"transition-[transform,scale,opacity] ease-in-out",
 					"data-starting-style:scale-90 data-starting-style:opacity-0",

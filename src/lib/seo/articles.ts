@@ -13,11 +13,11 @@ export const ARTICLES_ID = `${ORIGIN}/#blog` as const;
 export const ARTICLES_PAGE_PATH = "/articles" as const;
 export const ARTICLES_PAGE_URL = `${ORIGIN}${ARTICLES_PAGE_PATH}` as const;
 export const ARTICLES_PAGE_ID = `${ARTICLES_PAGE_URL}#webpage` as const;
-export const ARTICLES_LANGUAGE = "zh-TW" as const;
+export const ARTICLES_LOCALE = "zh-TW" as const;
 
 
 
-export function generateArticlesPageJsonLd({ title, description }: {
+export function generateBlogPageJsonLd({ title, description }: {
 	title: string;
 	description: string;
 }): CollectionPage {
@@ -27,7 +27,7 @@ export function generateArticlesPageJsonLd({ title, description }: {
 		name: generatePageTitle({ title }),
 		description,
 		url: ARTICLES_PAGE_URL,
-		inLanguage: ARTICLES_LANGUAGE,
+		inLanguage: ARTICLES_LOCALE,
 		isPartOf: { "@id": WEBSITE_ID },
 		mainEntity: { "@id": ARTICLES_ID },
 	};
@@ -41,12 +41,12 @@ export function generateBlogJsonLd({ title, description, articles }: {
 	return {
 		"@type": "Blog",
 		"@id": ARTICLES_ID,
-		name: generatePageTitle({ title }),
+		name: title,
 		description,
 		author: { "@id": PERSON_ID },
 		publisher: { "@id": PERSON_ID },
-		inLanguage: ARTICLES_LANGUAGE,
-		blogPost: articles.map(article => generateArticleJsonLd({
+		inLanguage: ARTICLES_LOCALE,
+		blogPost: articles.map(article => generateBlogPostingJsonLd({
 			articleId: article.shortId,
 			metadata: {
 				title: article.title,
@@ -62,14 +62,14 @@ export function generateBlogJsonLd({ title, description, articles }: {
 	};
 }
 
-export function generateArticlePageJsonLd({ articleId }: {
+export function generateBlogPostingPageJsonLd({ articleId }: {
 	articleId: string;
 }): WebPage {
 	return {
 		"@type": "WebPage",
 		"@id": getArticlePageId(articleId),
 		url: getArticleUrl(articleId),
-		inLanguage: ARTICLES_LANGUAGE,
+		inLanguage: ARTICLES_LOCALE,
 		isPartOf: { "@id": WEBSITE_ID },
 		mainEntity: { "@id": getArticleId(articleId) },
 		speakable: {
@@ -79,7 +79,7 @@ export function generateArticlePageJsonLd({ articleId }: {
 	};
 }
 
-export function generateArticleJsonLd({ articleId, metadata }: {
+export function generateBlogPostingJsonLd({ articleId, metadata }: {
 	articleId: string;
 	metadata: ArticleMetadata;
 }): BlogPosting {
@@ -96,7 +96,7 @@ export function generateArticleJsonLd({ articleId, metadata }: {
 		dateModified: new Date(metadata.updatedAt).toISOString(),
 		keywords: metadata.tags.join(","),
 		url: getArticleUrl(articleId),
-		inLanguage: ARTICLES_LANGUAGE,
+		inLanguage: ARTICLES_LOCALE,
 		isPartOf: { "@id": ARTICLES_ID },
 		mainEntityOfPage: { "@id": getArticlePageId(articleId) },
 	};
@@ -110,7 +110,7 @@ export function getArticleUrl(articleId: string) {
 	return `${ORIGIN}${getArticlePath(articleId)}` as const;
 }
 
-export function getArticlePageId(articleId: string) {
+function getArticlePageId(articleId: string) {
 	return `${getArticleUrl(articleId)}#webpage` as const;
 }
 

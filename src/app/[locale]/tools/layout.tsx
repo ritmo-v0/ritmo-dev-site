@@ -5,13 +5,14 @@ import { generatePageTitle, generateSocialMetadata } from "@/lib/seo/utils";
 import type { Metadata } from "next";
 
 // Constants & Variables
-const url = "/tools";
+import { TOOLS_PAGE_PATH } from "@/lib/seo/tools";
 
 // Metadata
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations("tools");
 	const title = t("title");
 	const description = t.raw("description").replace(/<[^>]*>/g, "");
+	const url = TOOLS_PAGE_PATH;
 
 	return {
 		title: {

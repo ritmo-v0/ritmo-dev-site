@@ -20,7 +20,7 @@
 
 ### [ツール](https://ritmo.dev/tools)
 
-#### [EMOMOMO <img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f609.svg" width="16" style="vertical-align: -0.2em;">](https://ritmo.dev/tools/emomomo)
+#### [EMOMOMO <img src="./public/tools/emomomo/icon.svg" width="16" style="vertical-align: -0.2em;">](https://ritmo.dev/tools/emomomo)
 
 ワンクリックで絵文字をコピーできる絵文字ピッカー。コピーした絵文字と一緒に文字を入力してプレビューできるテキストエリアも付いています。Twemoji と肌の色の絞り込みに対応。
 
@@ -28,13 +28,13 @@
 
 Ras の楽曲 [EMOMOMO](https://youtu.be/F5GjEwI8wEA) にちなんで命名（MV は yama_ko 制作）。
 
-![EMOMOMO](https://img.ritmo.dev/tools/emomomo/thumbnail.webp)
+![EMOMOMO](./public/tools/emomomo/image.png)
 
 #### [Tempus](https://ritmo.dev/tools/tempus)
 
 [Rich Reel](https://www.all8.com/rich.htm) 氏の [Tap for Beats Per Minute](https://www.all8.com/tools/bpm.htm) にインスパイアされた BPM 計測ツール。自作の音ゲー譜面を作り始めた頃からずっと使っていましたが、いつかフロントエンドを学んだらちゃんとした見た目と豊富な機能を持たせたいとずっと夢見ていました。
 
-![Tempus](https://img.ritmo.dev/tools/tempus/thumbnail.webp)
+![Tempus](./public/tools/tempus/image.png)
 
 ### いろいろ
 
@@ -42,7 +42,7 @@ Ras の楽曲 [EMOMOMO](https://youtu.be/F5GjEwI8wEA) にちなんで命名（MV
 
 こんなに臭い時計で、`2025-05-14T19:19:00.810` ちょうどに止まる。
 
-![INM Clock](https://img.ritmo.dev/stuff/inm-clock/thumbnail.webp)
+![INM Clock](./public/stuff/inm-clock/image.png)
 
 #### [7sRef.exe](https://ritmo.dev/stuff/7sref)
 

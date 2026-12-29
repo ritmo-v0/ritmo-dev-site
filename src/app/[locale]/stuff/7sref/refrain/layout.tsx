@@ -5,28 +5,25 @@ import { generatePageTitle, generateSocialMetadata } from "@/lib/seo/utils";
 import type { Metadata } from "next";
 
 // Constants & Variables
-const title = "Ref:rain (for 7th Heaven)";
-const description = `
-******************************
-** Welcome to KALEIDX_SCOPE **
-** Thank you, and good bye. **
-******************************
-`.trim();
-const url = "/stuff/7sref/refrain";
+import { REFRAIN_DESCRIPTION, REFRAIN_TITLE } from "@/lib/7sref/refrain";
+import { OG_IMAGE_PATH } from "@/lib/seo/images";
 
 // Metadata
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations("stuff.7sref");
-	const parentTitle = t("title");
+	const title = REFRAIN_TITLE;
+	const suffix = t("title");
+	const description = REFRAIN_DESCRIPTION;
+	const url = "/stuff/7sref/refrain";
 
 	return {
 		title,
 		description,
 		...generateSocialMetadata({
-			title: generatePageTitle({ title, suffix: parentTitle }),
+			title: generatePageTitle({ title, suffix }),
 			description,
 			url,
-			images: [`${url}/image.jpg`],
+			images: [`${url}${OG_IMAGE_PATH}`],
 		}),
 	};
 }
@@ -36,10 +33,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RefrainLayout(
 	{ children }: LayoutProps<"/[locale]/stuff/7sref/refrain">
 ) {
-	return (
-		<>
-			<h1 className="sr-only">{title}</h1>
-			{children}
-		</>
-	);
+	return children;
 }

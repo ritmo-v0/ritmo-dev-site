@@ -12,7 +12,6 @@ const ANI_DURATION = 1.6;
 
 export function Areas({ className }: React.ComponentProps<"div">) {
 	const [path, setPath] = useState("");
-	const [isComplete, setIsComplete] = useState(false);
 
 	useEffect(() => setPath(generatePath(window.innerHeight)), []);
 
@@ -23,14 +22,15 @@ export function Areas({ className }: React.ComponentProps<"div">) {
 			className,
 		)}>
 			<motion.div
-				className={cn(
-					"[--base-size:min(110vw,110svh)] grid grid-stack place-content-center place-items-center",
-					isComplete && "filter-none!"
-				)}
+				className="[--base-size:min(110vw,110svh)] grid grid-stack place-content-center place-items-center"
 				initial={{ scale: 0.2, opacity: 0, filter: "blur(4px)" }}
-				animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
+				animate={{
+					scale: 1,
+					opacity: 1,
+					filter: "blur(0px)",
+					transitionEnd: { filter: "none" },
+				}}
 				transition={{ duration: ANI_DURATION, ease: [0, 0.9, 0.2, 1] }}
-				onAnimationComplete={() => setIsComplete(true)}
 			>
 				<Area
 					className="[--orbit-size:var(--base-size)] size-(--orbit-size) isolate"

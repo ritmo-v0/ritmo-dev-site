@@ -4,6 +4,7 @@ import { generateSocialMetadata } from "@/lib/seo/utils";
 import type { Metadata } from "next";
 
 // Constants & Variables
+import { OG_IMAGE_PATH } from "@/lib/seo/images";
 const title = "新分頁";
 const description = "It's MyGO!!!!!";
 const url = "/mygo";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 		title,
 		description,
 		url,
-		images: [`${url}/image.jpg`],
+		images: [`${url}${OG_IMAGE_PATH}`],
 	}),
 	robots: {
 		index: false,

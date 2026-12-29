@@ -1,40 +1,38 @@
-"use client";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
 // Components & UI
 import { ToolList } from "@/components/main/tools/list";
 import { Container } from "@/components/ui/container";
-import { H1, Link, Muted } from "@/components/typography";
+import { H1, Link, P } from "@/components/typography";
 
 // Constants & Variables
-const NUANCED_HREF = "https://github.com/nuance-dev#-im-building-26-native-macos-apps-one-for-each-letter-of-the-alphabet" as const;
+const NUANCED_URL = "https://github.com/nuance-dev#-im-building-26-native-macos-apps-one-for-each-letter-of-the-alphabet";
 
 
 
-export default function ToolsPage() {
-	const t = useTranslations("tools");
+export default async function ToolsPage() {
+	const t = await getTranslations("tools");
 
 	return (
-		<Container className="grid gap-8">
+		<Container
+			className="grid gap-8 max-sm:pt-4"
+			render={<main />}
+		>
 			<header>
-				<div>
-					<H1 className="[&+p]:mt-2!">
-						{t("title")}
-					</H1>
-					<Muted className="text-base">
-						{t.rich("description", {
-							a: (chunks) => (
-								<Link href={NUANCED_HREF}>
-									{chunks}
-								</Link>
-							),
-						})}
-					</Muted>
-				</div>
+				<H1 className="[&+p]:mt-1!">
+					{t("title")}
+				</H1>
+				<P className="text-muted-foreground">
+					{t.rich("description", {
+						a: (chunks) => (
+							<Link href={NUANCED_URL}>
+								{chunks}
+							</Link>
+						),
+					})}
+				</P>
 			</header>
-			<main>
-				<ToolList />
-			</main>
+			<ToolList />
 		</Container>
 	);
 }

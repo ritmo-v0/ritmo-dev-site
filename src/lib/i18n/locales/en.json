@@ -26,17 +26,26 @@
 		},
 		"settings": "Settings"
 	},
+	"components": {
+		"pre": {
+			"copy": "Copy code",
+			"copied": "Code copied"
+		}
+	},
 	"articles": {
 		"title": "Articles",
 		"description": "Articles about travel, development, and thoughts on various works.",
 		"back": "Back",
-		"copy_link": "Copy Link",
+		"copy_link": "Copy link",
+		"copied": "Copied",
+		"link_copied": "Link copied",
 		"share": "Share",
 		"share_via": "Share via…",
-		"error": {
-			"title": "Failed",
-			"retry": "Retry",
-			"back": "Back"
+		"not_found": {
+			"title": "Ritmo's Washer",
+			"description": "WasherOrbit -Not Connected with the Espasystem-",
+			"failed": "Failed",
+			"back": "Back to {articles}"
 		}
 	},
 	"not_found": {

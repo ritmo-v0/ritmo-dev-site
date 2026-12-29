@@ -39,7 +39,7 @@ export const EmojiButton = memo(function EmojiButton({ emojiEntry }: { emojiEntr
 					size="icon-lg"
 					className={cn(
 						"gap-0 size-12 xs:size-14 rounded-2xl overflow-clip",
-						"active:scale-[0.8] ease-out-expo duration-500",
+						"active:not-aria-[haspopup]:scale-80 ease-out-expo duration-400",
 						"not-focus-visible:focus:border-primary not-focus-visible:focus:border-3",
 					)}
 					onClick={handleClick}

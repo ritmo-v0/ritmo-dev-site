@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { useMyGOStore } from "@/lib/store/mygo";
+import { useMyGOStore } from "@/lib/mygo/store";
 import { ensureError } from "@/lib/fetch/response";
 
 // Components & UI

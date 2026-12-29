@@ -1,10 +1,11 @@
+import { getBaseUrl } from "@/lib/utils";
+
 // Types & Interfaces
 import type { Metadata } from "next";
-import type { AlternateURLs } from "next/dist/lib/metadata/types/alternative-urls-types";
-import type {
-	OpenGraph,
-	OpenGraphType,
-} from "next/dist/lib/metadata/types/opengraph-types";
+import type { BreadcrumbList } from "schema-dts";
+type AlternateURLs = NonNullable<Metadata["alternates"]>;
+type OpenGraph = NonNullable<Metadata["openGraph"]>;
+type OpenGraphType = Extract<OpenGraph, { type: unknown }>["type"];
 
 type PageTitleProps = {
 	title?: string;
@@ -12,29 +13,32 @@ type PageTitleProps = {
 };
 
 // Constants & Variables
-import { PAGE_TITLE_SUFFIX } from ".";
+import { WEBSITE_NAME } from ".";
+import { OG_IMAGE_PATH } from "./images";
+import { DEFAULT_LOCALE } from "@/lib/i18n/constants";
+const ORIGIN = getBaseUrl().origin;
 
 
 
 export function generatePageTitle({
 	title = "%s",
-	suffix = PAGE_TITLE_SUFFIX
+	suffix = WEBSITE_NAME
 }: Partial<PageTitleProps> = {}): string {
 	return `${title} - ${suffix}`;
 }
 
-export function generateSocialMetadata({
-	type = "website",
+export function generateSocialMetadata<T extends OpenGraphType = "website">({
+	type = "website" as T,
 	title,
 	description,
 	url,
-	images,
-	locale = "en_US",
+	images = OG_IMAGE_PATH,
+	locale = DEFAULT_LOCALE,
 	alternates,
-}: Partial<OpenGraph & {
-	type: OpenGraphType;
+	...openGraph
+}: Partial<Extract<OpenGraph, { type: T }> & {
 	alternates: Omit<AlternateURLs, "canonical">;
-}>): Partial<Metadata> {
+}> & { type?: T }): Partial<Metadata> {
 	const ogLocale = locale.replace("-", "_");
 
 	return {
@@ -47,12 +51,13 @@ export function generateSocialMetadata({
 			...alternates,
 		},
 		openGraph: {
+			...openGraph,
 			type,
 			title,
 			description,
 			url,
 			images,
-			siteName: PAGE_TITLE_SUFFIX,
+			siteName: WEBSITE_NAME,
 			locale: ogLocale,
 		},
 		twitter: {
@@ -65,5 +70,19 @@ export function generateSocialMetadata({
 			creator: "@ritmo_v0",
 			creatorId: "904003428262723584",
 		},
+	};
+}
+
+export function generateBreadcrumbJsonLd(
+	items: Array<{ name: string, url?: string }>
+): BreadcrumbList {
+	return {
+		"@type": "BreadcrumbList",
+		itemListElement: [{ name: WEBSITE_NAME, url: ORIGIN }, ...items].map((item, index) => ({
+			"@type": "ListItem",
+			position: index + 1,
+			name: item.name,
+			item: item.url,
+		})),
 	};
 }

@@ -26,17 +26,26 @@
 		},
 		"settings": "設定"
 	},
+	"components": {
+		"pre": {
+			"copy": "複製程式碼",
+			"copied": "已複製程式碼"
+		}
+	},
 	"articles": {
 		"title": "文章",
 		"description": "遊記、開發筆記、作品雜感，以及其他種種。",
 		"back": "返回",
 		"copy_link": "複製連結",
+		"copied": "已複製",
+		"link_copied": "已複製連結",
 		"share": "分享",
 		"share_via": "分享至…",
-		"error": {
-			"title": "失敗",
-			"retry": "重試",
-			"back": "返回"
+		"not_found": {
+			"title": "里莫的洗衣機",
+			"description": "WasherOrbit -Not Connected with the Espasystem-",
+			"failed": "失敗",
+			"back": "返回{articles}列表"
 		}
 	},
 	"not_found": {

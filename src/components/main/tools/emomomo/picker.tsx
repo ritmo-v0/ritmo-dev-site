@@ -7,18 +7,13 @@ import { cn } from "cn";
 // Components & UI
 import { EmojiButton } from "./emoji-button";
 import { H3 } from "@/components/typography";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
 	Tabs,
 	TabsContent,
 	TabsList,
 	TabsTrigger,
 } from "@/components/ui/tabs";
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipProvider,
-	TooltipTrigger,
-} from "@/components/ui/tooltip";
 
 // Icons & Images
 import {
@@ -64,28 +59,26 @@ const GROUP_ICON_MAP: Record<string, Icon> = {
 
 export function EmomomoPicker({ emojiData }: { emojiData: EmojiData }) {
 	return (
-		<TooltipProvider>
-			<Tabs defaultValue="Smileys & Emotion">
-				<div className="sticky top-58.25 z-1">
-					<div className={cn(
-						"absolute inset-0 h-[200%] pointer-events-none -z-10",
-						"bg-linear-to-t/oklch from-transparent to-70% to-background",
-					)} />
-					<TabsList className="flex mx-auto gap-1.5">
-						{emojiData.groups.map(group => (
-							<EmojiGroupTabsTrigger
-								key={group.title}
-								title={group.title}
-							/>
-						))}
-					</TabsList>
-				</div>
+		<Tabs defaultValue="Smileys & Emotion">
+			<div className="sticky top-58.25 z-1">
+				<div className={cn(
+					"absolute inset-0 h-[200%] pointer-events-none -z-10",
+					"bg-linear-to-t/oklch from-transparent to-70% to-background",
+				)} />
+				<TabsList className="flex mx-auto gap-1.5">
+					{emojiData.groups.map(group => (
+						<EmojiGroupTabsTrigger
+							key={group.title}
+							title={group.title}
+						/>
+					))}
+				</TabsList>
+			</div>
 
-				{emojiData.groups.map(group => (
-					<EmojiGroupTab key={group.title} {...group} />
-				))}
-			</Tabs>
-		</TooltipProvider>
+			{emojiData.groups.map(group => (
+				<EmojiGroupTab key={group.title} {...group} />
+			))}
+		</Tabs>
 	);
 }
 

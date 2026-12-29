@@ -187,7 +187,7 @@ function ChartTooltipContent({
 
 	return (
 		<div className={cn(
-			"grid items-start gap-1.5 min-w-32 px-2.5 py-1.5 text-xs text-popover-foreground ring-1 ring-foreground/5 dark:ring-foreground/10 rounded-xl shadow-lg",
+			"grid items-start gap-1.5 min-w-32 px-2.5 py-1.5 text-xs text-popover-foreground ring ring-foreground/5 dark:ring-foreground/10 rounded-xl shadow-lg",
 			"bg-popover/80 supports-backdrop-filter:backdrop-blur-md supports-backdrop-filter:backdrop-saturate-150",
 			className,
 		)}>
