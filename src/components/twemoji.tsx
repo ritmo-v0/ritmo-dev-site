@@ -63,7 +63,7 @@ function parseString(
 					loading="lazy"
 					decoding="async"
 					className={cn(
-						"inline size-[1.1em] mx-[0.15em] align-[-0.2em]",
+						"inline [--emoji-size:1.1em] mx-[0.1em] size-(--emoji-size) align-[calc((1cap-var(--emoji-size))/2)]",
 						options?.className,
 					)}
 				/>

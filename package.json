@@ -7,8 +7,7 @@
 		"build": "next build",
 		"start": "next start",
 		"typecheck": "next typegen && tsc --noEmit",
-		"lint": "biome check",
-		"registry:build": "pnpm dlx shadcn@latest build"
+		"lint": "biome check"
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.10.0",

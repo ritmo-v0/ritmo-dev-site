@@ -58,10 +58,10 @@ export function SkinToneSelect() {
 
 const renderSelectItem = (item: typeof ITEMS[number]) => (
 	<>
-		<Twemoji className="m-0 size-4">
-			{item.emoji}
-		</Twemoji>
 		<span className="max-sm:hidden">
+			<Twemoji className="ms-0 me-2">
+				{item.emoji}
+			</Twemoji>
 			{item.label}
 		</span>
 	</>

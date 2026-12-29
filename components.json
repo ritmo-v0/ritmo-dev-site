@@ -18,5 +18,8 @@
 		"hooks": "@/hooks"
 	},
 	"menuColor": "default-translucent",
-	"menuAccent": "subtle"
+	"menuAccent": "subtle",
+	"registries": {
+		"@ritmo-v0": "https://cn.ritmo.dev/r/{name}.json"
+	}
 }
