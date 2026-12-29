@@ -1,6 +1,6 @@
 {
 	"name": "ritmo-dev-site",
-	"version": "0.7.0",
+	"version": "0.8.0",
 	"private": true,
 	"scripts": {
 		"dev": "infisical sm run -- next dev --experimental-https",
